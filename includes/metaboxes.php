@@ -1,91 +1,81 @@
 <?php
-add_action( 'admin_head','ctl_metaboxes_options_array' );  
-add_action( 'admin_menu', 'ctl_metabox_add', 10 ); // Triggers cool_timeline_metabox_create()
+add_action( 'admin_head','metaboxes_options_array' );  
+add_action( 'admin_menu', 'weothemes_metabox_add', 10 ); // Triggers cool_timeline_metabox_create()
 add_action( 'admin_print_styles', 'ct_custom_enqueue_css', 10 );
 add_action( 'admin_enqueue_scripts', 'ct_custom_enqueue', 10, 1 );
 
-add_action( 'edit_post', 'ctl_metabox_handle', 10 ); //save postmeta
+add_action( 'edit_post', 'weothemes_metabox_handle', 10 ); //save postmeta
 
 
-function ctl_metaboxes_options_array()
+function metaboxes_options_array()
 		{
-
+// Woo Metabox Options
 $ct_metaboxes = array();
-if( get_post_type() == 'cool_timeline'){
-	    $ptype=get_post_type();
-      $ct_metaboxes[] = array('name' => 'image_container_type',
-            'std' => __('default', 'apc'),
-            'label' => __('Image Size', 'apc'),
+if( get_post_type() == 'cool_timeline' || !get_post_type() ){
+	$ptype=get_post_type();
+
+//        $ct_metaboxes[] = array('name' => 'text',
+//            'label' => __('text', 'cool_timeline'),
+//            'type' => 'text',
+//            'desc' => __('Upload an image or enter an URL.', 'cool_timeline'));
+
+        $ct_metaboxes[] = array('name' => 'image_container_type',
+            'std' => __('default', 'cool_timeline'),
+            'label' => __('Image Size', 'cool_timeline'),
             'type' => 'select',
-            'desc' => __('Select your story image size e.g(full,small)', 'apc'),
+            'desc' => __('You can update these size from admin plugin option panel', 'cool_timeline'),
             'options' => array(
-                 'large' => __('Full', 'apc'),
+                 'large' => 'Full',
                // 'Medium' => 'Medium',
-                'small' =>__('Small', 'apc')));
+                'small' => 'small'));
     }
 
 	if ( get_option('ct_metaboxes') != $ct_metaboxes) update_option('ct_metaboxes',$ct_metaboxes);   
+	
+	
+ }
 
-}
+
 
 
 /**
  * cool_timeline_metabox_add()
  *
+ * Add meta boxes for the WooFramework's custom fields.
  * 
  * @access public
  * @since 1.0.0
  * @return void
  */
-function ctl_metabox_add() {
+function weothemes_metabox_add() {
     $ct_metaboxes = get_option('ct_metaboxes', array());
     if (function_exists('add_meta_box')) {
         if (function_exists('get_post_types')) {
             $custom_post_list = get_post_types();
 
             // Get the theme name for use in multiple meta boxes.
-            $theme_name ='Cool Timeline';
-             $settings = array(
+            $theme_name = get_option('ct_themename');
+
+            foreach ($custom_post_list as $type) {
+
+                $settings = array(
                     'id' => 'weo-meta-settings',
-                    'title' => sprintf(__('%s Custom Settings', 'apc'), $theme_name),
+                    'title' => sprintf(__('%s Custom Settings', 'cool_timeline'), $theme_name),
                     'callback' => 'ct_metabox_create',
-                    'page' =>'cool_timeline',
+                    'page' => $type,
                     'priority' => 'normal',
                     'callback_args' => ''
                 );
-                $type='';
+
                 // Allow child themes/plugins to filter these settings.
                 $settings = apply_filters('weothemes_metabox_settings', $settings, $type, $settings['id']);
                 add_meta_box($settings['id'], $settings['title'], $settings['callback'], $settings['page'], $settings['priority'], $settings['callback_args']);
-          
-
-//add_meta_box('weo-side-settings',sprintf(__('%s Custom Settings', 'cool_timeline'),'ct_metabox_create','cool_timeline','side','low');
-			add_meta_box(
-				'ctl-pro-banner',
-				__( 'Please give us your feedback','cool-timeline'),
-				'ctl_right_section',
-				'cool_timeline',
-				'side',
-				'low'
-			);
+            }
         }/* else {
           add_meta_box( 'weo-settings', sprintf( __( '%s Custom Settings', 'cool_timeline' ), $theme_name ), 'ct_metabox_create', 'post', 'normal' );
           add_meta_box( 'weo-settings', sprintf( __( '%s Custom Settings', 'cool_timeline' ), $theme_name ), 'ct_metabox_create', 'page', 'normal' );
           } */
     }
-}
-
-
-function ctl_right_section($post, $callback){
-	global $post;
-	$pro_add=__('<div>','apc');
-	$pro_add .='<div>
-    If you find our plugin and support helpful.<br>Please rate and review us,It helps us grow <br>and improve our services.<br>
-    <a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline">Wordpress.org</a><br>
-    <a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/stars5.png"></a></div>';
-
-	$pro_add .='</div><hr><div><strong class="ctl_add_head">Upgrade to Pro version</strong><a target="_blank" href="http://www.cooltimeline.com"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="http://www.cooltimeline.com/downloads/buy-now-cool-timeline-pro"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/6-buy-cool-timeline.png"></a></div>';
-	echo $pro_add ;
 }
 
 // End cool_timeline_metabox_add()
@@ -125,20 +115,20 @@ function ct_metabox_create($post, $callback) {
 
     if ($callback['id'] == 'weo-meta-settings') {
         // Add tabs.
-        $output .= '<div class="ctlframework-tabs">' . "\n";
-        $output .= '<ul style="border:0" class="tabber hide-if-no-js">' . "\n";
+        $output .= '<div class="wooframework-tabs">' . "\n";
+        $output .= '<ul class="tabber hide-if-no-js">' . "\n";
         if ($display_general_fields) {
            // $output .= '<li class="wf-tab-general"><a href="#wf-tab-general">' . __('Extra Settings', 'cool_timeline') . '</a></li>' . "\n";
         }
-        // Allow themes/plugins to add tabs to ctlFramework custom fields.
-        $output .= apply_filters('ctlframework_custom_field_tab_headings', '');
+        // Allow themes/plugins to add tabs to WooFramework custom fields.
+        $output .= apply_filters('wooframework_custom_field_tab_headings', '');
         $output .= '</ul>' . "\n";
     }
     if ($display_general_fields) {
         $output .= cool_timeline_metabox_create_fields($ct_metaboxes, $callback, 'general');
     }
-    // Allow themes/plugins to add tabs to ctlFramework custom fields.
-    $output = apply_filters('ctlframework_custom_field_tab_content', $output);
+    // Allow themes/plugins to add tabs to WooFramework custom fields.
+    $output = apply_filters('wooframework_custom_field_tab_content', $output);
 
     $output .= '</div>' . "\n";
 
@@ -171,7 +161,7 @@ global $post;
 	 foreach ( $metaboxes as $k => $ct_metabox ) {
 	 
 	 // Setup CSS classes to be added to each table row.
-    	$row_css_class = 'ctl-custom-field';
+    	$row_css_class = 'woo-custom-field';
     	if ( ( $k + 1 ) == count( $metaboxes ) ) { $row_css_class .= ' last'; }
     $ct_id = 'ct_' . $ct_metabox['name'];
     	$ct_name = $ct_metabox['name'];
@@ -192,7 +182,7 @@ global $post;
         	        $ct_metaboxvalue = $ct_metabox['std'];
         	    } 
 				// Add a dynamic CSS class to each row in the table.
-        	    $row_css_class .= ' ctl-field-type-' . strtolower( $ct_metabox['type'] );
+        	    $row_css_class .= ' woo-field-type-' . strtolower( $ct_metabox['type'] );
 				
 				if( $ct_metabox['type'] == 'text' ) {
 
@@ -322,19 +312,19 @@ global $post;
 					 $checked = '';
 					 $selected = '';
 					 if( $ct_metaboxvalue != '' ) {
-					 	if ( $ct_metaboxvalue == $key ) { $checked = ' checked'; $selected = 'ctl-meta-radio-img-selected'; }
+					 	if ( $ct_metaboxvalue == $key ) { $checked = ' checked'; $selected = 'woo-meta-radio-img-selected'; }
 					 }
 					 else {
 					 	if ( isset( $option['std'] ) && $key == $option['std'] ) { $checked = ' checked'; }
-						elseif ( $i == 1 ) { $checked = ' checked'; $selected = 'ctl-meta-radio-img-selected'; }
+						elseif ( $i == 1 ) { $checked = ' checked'; $selected = 'woo-meta-radio-img-selected'; }
 						else { $checked = ''; }
 
 					 }
 
-						$layout .= '<div class="ctl-meta-radio-img-label">';
-						$layout .= '<input type="radio" id="ctl-meta-radio-img-' . $ct_name . $i . '" class="checkbox ctl-meta-radio-img-radio" value="' . esc_attr($key) . '" name="' . $ct_name . '" ' . $checked . ' />';
+						$layout .= '<div class="woo-meta-radio-img-label">';
+						$layout .= '<input type="radio" id="woo-meta-radio-img-' . $ct_name . $i . '" class="checkbox woo-meta-radio-img-radio" value="' . esc_attr($key) . '" name="' . $ct_name . '" ' . $checked . ' />';
 						$layout .= '&nbsp;' . esc_html($key) . '<div class="ct_spacer"></div></div>';
-						$layout .= '<img src="' . esc_url( $option ) . '" alt="" class="ctl-meta-radio-img-img '. $selected .'" onClick="document.getElementById(\'ctl-meta-radio-img-'. esc_js( $ct_metabox["name"] . $i ) . '\').checked = true;" />';
+						$layout .= '<img src="' . esc_url( $option ) . '" alt="" class="woo-meta-radio-img-img '. $selected .'" onClick="document.getElementById(\'woo-meta-radio-img-'. esc_js( $ct_metabox["name"] . $i ) . '\').checked = true;" />';
 					}
 
 				$output .= "\t".'<tr class="' . $row_css_class . '">';
@@ -350,7 +340,7 @@ global $post;
 					if( isset( $ct_metabox['default'] ) ) $default = $ct_metabox['default'];
 					else $default = '';
 
-        	    	// Add support for the ctlThemes Media Library-driven Uploader Module // 2010-11-09.
+        	    	// Add support for the WooThemes Media Library-driven Uploader Module // 2010-11-09.
         	    	if ( function_exists( 'cool_timeline_medialibrary_uploader' ) ) {
 
         	    		$_value = $default;
@@ -374,7 +364,7 @@ global $post;
     return $output;
 } // End cool_timeline_metabox_create_fields()
 
- function ctl_metabox_handle($post_id) {
+ function weothemes_metabox_handle($post_id) {
     $pID = '';
     global $globals, $post;
     if (isset($_POST['post_type']) && 'page' == $_POST['post_type']) {
@@ -396,7 +386,7 @@ global $post;
     // Don't continue if we don't have a valid post ID.
     if ($pID == 0)
         return;
-    if (( get_post_type() != '' ) && ( get_post_type() != 'nav_menu_item' ) && ( get_post_type() =='cool_timeline' )&& wp_verify_nonce($_POST['weo-custom-fields-nonce'], 'weo-custom-fields')) {
+    if (( get_post_type() != '' ) && ( get_post_type() != 'nav_menu_item' ) && wp_verify_nonce($_POST['weo-custom-fields-nonce'], 'weo-custom-fields')) {
 
 
         /* var_dump( $_POST);
@@ -446,11 +436,11 @@ if ( ! function_exists( 'ct_custom_enqueue' ) ) {
  */
 function ct_custom_enqueue ( $hook ) {
 
-	wp_register_script( 'ctl-custom-fields',plugin_dir_url( __FILE__ ). 'js/ctl-custom-fields.js', array( 'jquery', 'jquery-ui-tabs' ) );
+	wp_register_script( 'woo-custom-fields',plugin_dir_url( __FILE__ ). 'js/woo-custom-fields.js', array( 'jquery', 'jquery-ui-tabs' ) );
 		
-  	if ( in_array( $hook, array( 'post.php', 'post-new.php') ) ) {
+  	if ( in_array( $hook, array( 'post.php', 'post-new.php', 'page-new.php', 'page.php' ) ) ) {
 	
-  		wp_enqueue_script( 'ctl-custom-fields' );
+  		wp_enqueue_script( 'woo-custom-fields' );
   	}
 } // End ct_custom_enqueue()
 }
@@ -470,9 +460,9 @@ if ( ! function_exists( 'ct_custom_enqueue_css' ) ) {
  */
 function ct_custom_enqueue_css () {
 	global $pagenow;
-	wp_register_style( 'ctl-custom-fields',plugin_dir_url( __FILE__ )  . 'css/ctl-custom-fields.css' );
-	if ( in_array( $pagenow, array( 'post.php', 'post-new.php') ) ) {
-		wp_enqueue_style( 'ctl-custom-fields' );
+	wp_register_style( 'woo-custom-fields',plugin_dir_url( __FILE__ )  . 'css/woo-custom-fields.css' );
+	if ( in_array( $pagenow, array( 'post.php', 'post-new.php', 'page-new.php', 'page.php' ) ) ) {
+		wp_enqueue_style( 'woo-custom-fields' );
 	}
 } // End ct_custom_enqueue_css()
 }

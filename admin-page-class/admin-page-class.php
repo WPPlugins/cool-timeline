@@ -208,7 +208,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
       //add hooks for export download
       add_action('template_redirect',array($this, 'admin_redirect_download_files'));
       add_filter('init', array($this,'add_query_var_vars'));
-
+      
       // If we are not in admin area exit.
       if ( ! is_admin() )
         return;
@@ -315,7 +315,8 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
       add_action('wp_ajax_plupload_action', array( $this,"Handle_plupload_action"));
 
     }
-    
+
+
     /**
      * Does all the complicated stuff to build the menu and its first page
      * 
@@ -324,10 +325,10 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
      */
     public function AddMenuTopPage() {
       $default = array(
-        'capability' => 'manage_optionss',
+        'capability' => 'edit_themes',
         'menu_title' => '',
         'id'         => 'id',
-       'icon_url'   => COOL_TIMELINE_PLUGIN_URL.'/images/timeline-icon-222.png',
+        'icon_url'   =>'',
         'position'   => null
       );
 
@@ -349,7 +350,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
      */
     public function AddMenuSubPage() {
       $default = array(
-        'capability' => 'manage_optionss',
+        'capability' => 'edit_themes',
       );
       $this->args = array_merge($default, $this->args);
       $page = add_submenu_page($this->Top_Slug, $this->args['page_title'], $this->args['page_title'], $this->args['capability'], $this->createSlug(), array($this, 'DisplayPage'));
@@ -649,7 +650,6 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
      * @access public
        * @since 0.1
      */
-
     public function panel_style(){
       //echo '<style></style>';
     }
@@ -670,7 +670,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
         <div style="float:left">'."\n";
 		
         echo apply_filters('admin_page_class_before_title','');
-        echo '<h1><img style="vertical-align:middle" src="'.COOL_TIMELINE_PLUGIN_URL.'/images/cooltimeline.png"><span> '.apply_filters('admin_page_class_h2',$this->args['page_title']).'&nbsp;&nbsp;&nbsp; <small style="font-size:12px;">V '.COOL_TIMELINE_VERSION_CURRENT.'</small></span></h1>'."\n".((isset($this->args['page_header_text']))? $this->args['page_header_text'] : '').' 
+        echo '<h2><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/cooltimeline.png"> '.apply_filters('admin_page_class_h2',$this->args['page_title']).'</h2>'."\n".((isset($this->args['page_header_text']))? $this->args['page_header_text'] : '').' 
         </div>'."\n".'
         <div style="float:right;margin:32px 0 0 0">'."\n".'
           <input type="submit" style="margin-left: 25px;" value="'.esc_attr(__('Save Changes','apc')).'" name="Submit" class="'.apply_filters('admin_page_class_submit_class', 'btn-info').' btn"><br><br>
@@ -776,40 +776,9 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
           <br><br>
         </div>'."\n".'
         <br style="clear:both"><br>
-      .</div>'."\n";
+      </div>'."\n";
     echo '<input type="hidden" name="action" value="save" />'."\n";
-    echo '</form>'."\n".'</div>'."\n".'
-    </div>'.'<div class="ctl_right_section">
-    <div class="ctl_pro_logo"> <a target="_blank" href="http://www.cooltimeline.com">
-    <img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/cool-timeline-pro.png"></a>
-    </div>
-    <hr>  
-    <div>
-	<h2 class="ctl_add_head">Leave A Review</h2>
-	<p>If you find our plugin and support helpful.<br>Please rate and review us,It helps us grow <br>and improve our services.</p>
-	<div>
-  <a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline">Wordpress.org</a>
-	</div>
-   <h2 class="ctl_add_head">Cool Timeline PRO features</h2>
-<ul style="list-style:disc;margin: 2px 16px;">
-<li>Create multiple timeline stories</li>
-<li>3 New designs (Flat, Elegant,Classic).</li>
-<li>Create Category Specific Blog posts / <br> Content Timeline</li>
-<li>Horizontal timeline</li>
-<li>Historical dates - (starting from 1000)</li>
-<li>Multiple timeline skins (light, dark & multicolor)</li>
-<li>Multiple Layouts (one side ,both side)</li>
-<li>Advanced style options</li>
-<li>Beautiful <strong>timeline</strong> scrolling navigation</li>
-<li>Add slider & video inside timeline</li>
-<li>Stories category management</li>
-<li>Visual Composer support/ Addon</li>
-</ul>
-    <hr>
-    <div><h2 class="ctl_add_head">Upgrade to Pro version</h2>
-    <a target="_blank" href="http://www.cooltimeline.com">
-    <img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="http://www.cooltimeline.com/downloads/buy-now-cool-timeline-pro"><img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/6-buy-cool-timeline.png"></a></div>
-    </div>';
+    echo '</form>'."\n".'</div>'."\n".'</div>'."\n";
     do_action('admin_page_class_after_page');
     }
 
@@ -2089,7 +2058,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
    * @since 0.1
    * @access public
    */
-    public function show_field_color( $field, $meta ) {
+  public function show_field_color( $field, $meta ) {
     
     if ( empty( $meta ) ) 
       $meta = '#';
@@ -2105,7 +2074,6 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
     $this->show_field_end($field, $meta);
     
   }
-
 
   /**
    * Show Checkbox List Field
@@ -3457,7 +3425,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
     $file_name = apply_filters('apc_theme_export_filename', 'options.txt');
     header('HTTP/1.1 200 OK');
 
-    if ( !current_user_can('manage_optionss') )
+    if ( !current_user_can('edit_themes') )
         wp_die('<p>'.__('You do not have sufficient permissions to edit templates for this site.','apc').'</p>');
     
     if ($content === null || $file_name === null){
@@ -3726,9 +3694,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
   }
 
   function google_font_list(){
-  $googlefonts = array(
-      "inherit" =>"Inherit",
-      "ABeeZee" => "ABeeZee",
+  $googlefonts = array("ABeeZee" => "ABeeZee",
 "Abel" => "Abel",
 "Abril Fatface" => "Abril+Fatface",
 "Aclonica" => "Aclonica",
