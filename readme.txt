@@ -3,7 +3,7 @@ Contributors:Narinder singh
 Donate link: http://www.cooltimeline.com
 Tags:timelines, wp timeline,responsive timeline , timeline for wordpress ,timeline responsive,Lifestream
 Requires at least: 3.9
-Stable tag:1.0.1
+Stable tag:1.0.3
 Tested up to: 4.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -54,7 +54,7 @@ Features:
 You can check out the demo we have set up for users displaying  timeline.  www.cooltimeline.com.
 
 = How do I use this plugin? =
-Begin by simply installing the plugin. Once the plugin has been installed, go ahead and begin creating stories . You\'ll find a new menu item just below Posts. After you have a find number of stories set up, you are ready to display the timeline on the front end of your site.
+Begin by simply installing the plugin. Once the plugin has been installed, go ahead and begin creating stories . You will find a new menu item just below Posts. After you have a find number of stories set up, you are ready to display the timeline on the front end of your site.
 Cool Timeline express displays best on full width pages, but is not limited to them. Create a new page, and drop the shortcode into the page - [cool-timeline]. Publish your page, and view it on the front end the see your new cool timeline!.
 
 == Screenshots ==
@@ -72,5 +72,9 @@ Cool Timeline express displays best on full width pages, but is not limited to t
 * Added Stories order option in settings panel for post order by(Ascending ,Descending)
 * improved short description content.
 * updated icons.
-
-————-
+= 1.0.2 =
+* Minor bug fixes.
+= 1.0.3 =
+* Fixed:stories date issue resolved.
+* Fixed:background color issue resolved.
+* Fixed:minor javascript bug removed.

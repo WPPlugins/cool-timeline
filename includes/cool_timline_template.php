@@ -103,12 +103,12 @@ if (!class_exists('CoolTimeline_Template')) {
 			 /*
              * Style options
              */
-            //var_dump($ctl_options_arr['background']);
+           
             $background_type =isset($ctl_options_arr['background']['enabled'])?$ctl_options_arr['background']['enabled']:'';
 			$first_post_color=isset($ctl_options_arr['first_post'])?$ctl_options_arr['first_post']:"#1b949e";
            	$second_post_color=isset($ctl_options_arr['second_post'])?$ctl_options_arr['second_post']:"#f58636";
 			$third_post_color=isset($ctl_options_arr['third_post'])?$ctl_options_arr['third_post']:"#a086d3";
-			$bg_color = $ctl_options_arr['background']['bg_color'];
+			$bg_color = $ctl_options_arr['background']['bg_color']?$ctl_options_arr['background']['bg_color']:'none';
             $bg_img = $ctl_options_arr['background']['bg_img'];
             $bg_img = $bg_img['src'] ? $bg_img['src'] : '';
             $content_bg_color = isset($ctl_options_arr['content_bg_color'])?$ctl_options_arr['content_bg_color']:'#fff';
@@ -191,7 +191,7 @@ if (!class_exists('CoolTimeline_Template')) {
 					}else{
 					 $post_content="";
 					}
-					$posted_date=date('M y', strtotime(get_the_date()));
+					$posted_date=date('M d', strtotime(get_the_date()));
 					   if($cont_size_cls=="full"){
 					$ctl_thumb = wp_get_attachment_image_src(get_post_thumbnail_id(get_the_ID()),'large');
 					}else{
