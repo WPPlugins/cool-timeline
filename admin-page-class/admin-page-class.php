@@ -776,9 +776,13 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
           <br><br>
         </div>'."\n".'
         <br style="clear:both"><br>
-      </div>'."\n";
+
+      <h4>Please Give us Your support by <a  target="_blank" href="https://wordpress.org/plugins/cool-timeline/">voting for it.</a></h4>
+        <h5>If you have any idea to improve this plugin or any bug to report, please email me at : <a target="_top" href="mailto:narinder99143@gmail.com">narinder99143@gmail.com</a></h5>
+      .</div>'."\n";
     echo '<input type="hidden" name="action" value="save" />'."\n";
-    echo '</form>'."\n".'</div>'."\n".'</div>'."\n";
+    echo '</form>'."\n".'</div>'."\n".'
+    </div>'."\n";
     do_action('admin_page_class_after_page');
     }
 
@@ -2064,8 +2068,9 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
       $meta = '#';
       
     $this->show_field_begin( $field, $meta );
+    $meta=$meta[0]?$meta[0]:'';
     if( wp_style_is( 'wp-color-picker', 'registered' ) ) { //iris color picker since 3.5
-      echo "<input class='at-color-iris".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";  
+      echo "<input class='at-color-iris".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";
     }else{
       echo "<input class='at-color".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";
       echo "<input type='button' class='at-color-select button' rel='{$field['id']}' value='" . __( 'Select a color' ,'apc') . "'/>";
@@ -3694,7 +3699,9 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
   }
 
   function google_font_list(){
-  $googlefonts = array("ABeeZee" => "ABeeZee",
+  $googlefonts = array(
+      "inherit" =>"Inherit",
+      "ABeeZee" => "ABeeZee",
 "Abel" => "Abel",
 "Abril Fatface" => "Abril+Fatface",
 "Aclonica" => "Aclonica",

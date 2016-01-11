@@ -3,7 +3,7 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.0.3
+  Version:1.0.4
   Author: CoolHappy
   Author URI:http://www.cooltimeline.com
   License: GPL2
@@ -30,7 +30,7 @@
 
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT'))
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.3');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.4');
      define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
      define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -110,8 +110,8 @@ if (!class_exists('Cool_Timeline')) {
             $options_panel->TabsListing(array(
                 'links' => array(
                     'options_1' => __('General Settings', 'apc'),
-					'options_3' => __('Style Settings', 'apc'),
-					'options_4' => __('Typography Settings', 'apc'),
+					'options_2' => __('Style Settings', 'apc'),
+					'options_3' => __('Typography Settings', 'apc'),
                 )
             ));
 
@@ -151,8 +151,11 @@ if (!class_exists('Cool_Timeline')) {
 			$options_panel->addText('content_length', array('name' => __('Content Length ', 'apc'), 'std' => 50, 'desc' => __('', 'apc')));
 			//Image field
 			$options_panel->addImage('user_avatar',array('name'=> __('Profile Image','apc'), 'desc' => __('','apc')));
- 
-			$options_panel->addRadio('display_readmore', array('yes' => 'Yes',
+
+          $options_panel->addRadio('desc_type', array('short' => 'Short (Default)',
+              'full' => 'Full (with HTML)'), array('name' => __('Stories Description?', 'apc'), 'std' => array('short'), 'desc' => __('', 'apc')));
+
+          $options_panel->addRadio('display_readmore', array('yes' => 'Yes',
                 'no' => 'No'), array('name' => __('Display read more ?', 'apc'), 'std' => array('yes'), 'desc' => __('', 'apc')));
 			
 			$options_panel->addRadio('posts_orders', array('DESC' => 'DESC',
@@ -175,7 +178,7 @@ if (!class_exists('Cool_Timeline')) {
             /**
              * Open admin page third tab
              */
-		$options_panel->OpenTab('options_4');
+		$options_panel->OpenTab('options_3');
 			
 			//title
             $options_panel->Title(__("Typography Settings", "apc"));
@@ -188,7 +191,7 @@ if (!class_exists('Cool_Timeline')) {
             /**
              * Open admin page third tab
              */
-    $options_panel->OpenTab('options_3');
+    $options_panel->OpenTab('options_2');
             $options_panel->Title(__("Style Settings", "apc"));
             /**
              * To Create a Conditional Block first create an array of fields (just like a repeater block
@@ -210,13 +213,13 @@ if (!class_exists('Cool_Timeline')) {
             ));
          
            //Color field
-             $options_panel->addColor('content_bg_color',array('name'=> __('Post Background Color','apc'),'std'=>array('#00000'), 'desc' => __('','apc')));
+             $options_panel->addColor('content_bg_color',array('name'=> __('Post Background Color','apc'),'std'=>array('#000000'), 'desc' => __('','apc')));
             
-       //     $options_panel->addColor('content_color',array('name'=> __('Content font color','apc'),'std'=>array('#00000'), 'desc' => __('','apc')));
+       //     $options_panel->addColor('content_color',array('name'=> __('Content font color','apc'),'std'=>array('#000000'), 'desc' => __('','apc')));
              
-            $options_panel->addColor('circle_border_color',array('name'=> __('Circle Color','apc'),'std'=>array('#00000'), 'desc' => __('','apc')));
+            $options_panel->addColor('circle_border_color',array('name'=> __('Circle Color','apc'),'std'=>array('#000000'), 'desc' => __('','apc')));
             
-            $options_panel->addColor('line_color',array('name'=> __('Line Color','apc'),'std'=>array('#00000'), 'desc' => __('','apc')));
+            $options_panel->addColor('line_color',array('name'=> __('Line Color','apc'),'std'=>array('#000000'), 'desc' => __('','apc')));
 				//Color field
             $options_panel->addColor('first_post',array('name'=> __('First Post','apc'),'std'=>array('#000'), 'desc' => __('','apc')));
             $options_panel->addColor('second_post',array('name'=> __('Second Post','apc'),'std'=>array('#000'), 'desc' => __('','apc')));
@@ -292,9 +295,6 @@ if (!class_exists('Cool_Timeline')) {
 
     }
 
-
-	
-	
     // Installation and uninstallation hooks
     register_activation_hook(__FILE__, array('Cool_Timeline', 'activate'));
     register_deactivation_hook(__FILE__, array('Cool_Timeline', 'deactivate'));

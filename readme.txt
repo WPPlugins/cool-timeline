@@ -1,10 +1,10 @@
 ﻿=== Cool Timeline ===
 Contributors:Narinder singh
 Donate link: http://www.cooltimeline.com
-Tags:timelines, wp timeline,responsive timeline , timeline for wordpress ,timeline responsive,Lifestream
+Tags:timelines, wp timeline,responsive timeline,timeline,time,simple timeline,timeline for wordpress ,timeline responsive,Lifestream
 Requires at least: 3.9
-Stable tag:1.0.3
-Tested up to: 4.3.1
+Stable tag:1.0.4
+Tested up to: 4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,3 +78,8 @@ Cool Timeline express displays best on full width pages, but is not limited to t
 * Fixed:stories date issue resolved.
 * Fixed:background color issue resolved.
 * Fixed:minor javascript bug removed.
+= 1.0.4 =
+* Added:Stoires description type short/Full(with HTML) in option panel.
+* Fixed:Typography issues.
+* Fixed:Minor css issues.
+* Fixed:Minor images size issues.
