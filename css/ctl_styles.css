@@ -1,36 +1,26 @@
 
 /* CSS Reset */
-h4{ margin:0!important; padding:0; font-size:100%; line-height:1; }
 
 h4.events-heading {
   margin: 0;
   padding: 15px;
   font-family: 'Open Sans', sans-serif;
- 
   font-weight: lighter;
   background: #2d2d2d url(../images/dust-bg.png);
   text-shadow: 1px 1px 0px #555;
-  color: #fff!important;
+  color: #fff;
   text-transform: uppercase;
 }
 
 .events .small ,.event-description {
   padding:10px;
 }
-/*
-.events .events-body {
-  padding: 15px;
-} */
 
 .cool_timeline {
   background-color:none;
   padding:5px;
 }
-/*
-.ctl_info.event-description {
-  background-color: red; 
-}
-*/
+
 .avatar_container{
 text-align:center;
 }
@@ -139,8 +129,8 @@ margin:10px 0;
   padding: 10px 20px;
   font-size: 32px;
   color: #4fc1e9;
-  font-family: 'Open Sans', sans-serif!important;
- // font-family: 'Titillium Web', sans-serif !important;
+  font-family: 'Open Sans', sans-serif;
+ // font-family: 'Titillium Web', sans-serif;
 }
 
 .timeline dl dd .events {

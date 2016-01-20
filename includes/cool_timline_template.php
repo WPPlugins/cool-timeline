@@ -183,7 +183,7 @@ if (!class_exists('CoolTimeline_Template')) {
                     } else {
 							 $container_cls ='full';
                     }
-				
+
 					   /*
                          * Display By date
                          */
@@ -363,7 +363,7 @@ if (!class_exists('CoolTimeline_Template')) {
             wp_enqueue_style('bootstrap-css');
 			
 		
-			wp_enqueue_style('bootflat', COOL_TIMELINE_PLUGIN_URL . 'css/bootflat.css');
+			//wp_enqueue_style('bootflat', COOL_TIMELINE_PLUGIN_URL . 'css/bootflat.css');
 			
 			/*
 			 * google fonts
