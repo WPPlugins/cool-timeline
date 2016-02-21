@@ -3,7 +3,7 @@ Contributors:Narinder singh
 Donate link: http://www.cooltimeline.com
 Tags:timelines, wp timeline,responsive timeline,timeline,time,simple timeline,timeline for wordpress ,timeline responsive,Lifestream
 Requires at least: 3.9
-Stable tag:1.0.5
+Stable tag:1.0.6
 Tested up to: 4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -66,24 +66,30 @@ Cool Timeline express displays best on full width pages, but is not limited to t
 5. Cool timeline style settings section.
 
 == Changelog ==
-= 1.0 =
-* Initial Release.
-= 1.0.1 =
-* Added Stories order option in settings panel for post order by(Ascending ,Descending)
-* improved short description content.
-* updated icons.
-= 1.0.2 =
-* Minor bug fixes.
-= 1.0.3 =
-* Fixed:stories date issue resolved.
-* Fixed:background color issue resolved.
-* Fixed:minor javascript bug removed.
+= 1.0.6 =
+* Fixed:Date issues
+* Fixed:styles settings issue
+* Fixed:Minor css issues.
+* Enhancement:included styles only on timeline page.
+
+= 1.0.5 =
+* Removed:Removed bootflat.css file.
+* Fixed:css issue resolved
 = 1.0.4 =
 * Added:Stoires description type short/Full(with HTML) in option panel.
 * Fixed:Typography issues.
 * Fixed:Minor css issues.
 * Fixed:Minor images size issues.
+= 1.0.3 =
+* Fixed:stories date issue resolved.
+* Fixed:background color issue resolved.
+* Fixed:minor javascript bug removed.
+= 1.0.2 =
+* Minor bug fixes.
+= 1.0.1 =
+* Added Stories order option in settings panel for post order by(Ascending ,Descending)
+* improved short description content.
+* updated icons.
+= 1.0 =
+* Initial Release.
 
-= 1.0.5 =
-* Removed:Removed bootflat.css file.
-* Fixed:css issue resolved

@@ -56,6 +56,10 @@ if (!class_exists('CoolTimeline_Template')) {
 
         function cooltimeline_view($atts, $content = null) {
 			
+			wp_enqueue_script('bootstrap-js');
+            wp_enqueue_style('bootstrap-css');
+			wp_enqueue_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css');
+			
             $attribute = shortcode_atts(array(
                 'class' => 'caption',
                 'post_per_page' => 10,
@@ -140,7 +144,7 @@ if (!class_exists('CoolTimeline_Template')) {
             $line_color =isset($ctl_options_arr['line_color'])?$ctl_options_arr['line_color']:'#414a54';
 			
 			$display_year = '';
-            $format = 'd/M/Y';
+            $format =__('d/M/Y','cool_timeline');
 			$output='';
             $year_position = 2;
            $args = array(
@@ -209,7 +213,10 @@ if (!class_exists('CoolTimeline_Template')) {
 					}else{
 					 $post_content="";
 					}
-					$posted_date=date('M d', strtotime(get_the_date()));
+				
+					$posted_date=get_the_date(__('M d','cool_timeline'));
+
+					//esc_html__( 'Hello, dear user!', 'my-text-domain' );
 					   if($cont_size_cls=="full"){
 					$ctl_thumb = wp_get_attachment_image_src(get_post_thumbnail_id(get_the_ID()),'large');
 					}else{
@@ -290,10 +297,10 @@ if (!class_exists('CoolTimeline_Template')) {
       ================================================== -->
     <div class="cool_timeline">';
 		if(isset($user_avatar[0])&& !empty($user_avatar[0])){
-			$output .='<div class="avatar_container row"><a href="#" title="'.$ctl_title_text.'"><img  class=" center-block img-responsive img-circle" alt="'.$ctl_title_text.'" src="'.$user_avatar[0].'"></a>';
+			$output .='<div class="avatar_container row"><a href="#" title="'.$ctl_title_text.'"><img  class=" center-block img-responsive img-circle" alt="'.$ctl_title_text.'" src="'.$user_avatar[0].'"></a></div> ';
 		  }
 		  $output .='<' . $ctl_title_tag . '  class="timeline-main-title center-block">' . $ctl_title_text . '</' . $ctl_title_tag . '>';
-         $output .='</div> <div class="row">
+         $output .='<div class="row">
 		  <div class="col-md-12">
 			  <div class="timeline cooltimeline_cont">';
 		$output.=$ctl_html;
@@ -359,12 +366,7 @@ if (!class_exists('CoolTimeline_Template')) {
 
             wp_register_script('bootstrap-js', 'https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js', array('jquery'), NULL, true);
             wp_register_style('bootstrap-css', 'https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css', false, NULL, 'all');
-            wp_enqueue_script('bootstrap-js');
-            wp_enqueue_style('bootstrap-css');
-			
-		
-			//wp_enqueue_style('bootflat', COOL_TIMELINE_PLUGIN_URL . 'css/bootflat.css');
-			
+    	
 			/*
 			 * google fonts
 			 */
@@ -396,8 +398,6 @@ if (!class_exists('CoolTimeline_Template')) {
 				}
 			}
 			wp_register_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css',null, null,'all' );
-			wp_enqueue_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css');
-			
 			
 	}
 

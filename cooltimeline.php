@@ -3,7 +3,7 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.0.5
+  Version:1.0.6
   Author: CoolHappy
   Author URI:http://www.cooltimeline.com
   License: GPL2
@@ -30,7 +30,7 @@
 
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT'))
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.5');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.6');
      define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
      define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -147,9 +147,11 @@ if (!class_exists('Cool_Timeline')) {
                 'right' => 'Right',
                 'center' => 'Center'), array('name' => __('Title Position', 'apc'), 'std' => array('center'), 'desc' => __('', 'apc')));
 			*/
+			
             $options_panel->addText('post_per_page', array('name' => __('Number of post to display ', 'apc'), 'std' => 10, 'desc' => __('', 'apc')));
 			$options_panel->addText('content_length', array('name' => __('Content Length ', 'apc'), 'std' => 50, 'desc' => __('', 'apc')));
 			//Image field
+		
 			$options_panel->addImage('user_avatar',array('name'=> __('Profile Image','apc'), 'desc' => __('','apc')));
 
           $options_panel->addRadio('desc_type', array('short' => 'Short (Default)',

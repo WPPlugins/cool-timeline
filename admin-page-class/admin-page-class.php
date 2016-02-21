@@ -2062,15 +2062,14 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
    * @since 0.1
    * @access public
    */
-  public function show_field_color( $field, $meta ) {
+    public function show_field_color( $field, $meta ) {
     
     if ( empty( $meta ) ) 
       $meta = '#';
       
     $this->show_field_begin( $field, $meta );
-    $meta=$meta[0]?$meta[0]:'';
     if( wp_style_is( 'wp-color-picker', 'registered' ) ) { //iris color picker since 3.5
-      echo "<input class='at-color-iris".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";
+      echo "<input class='at-color-iris".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";  
     }else{
       echo "<input class='at-color".(isset($field['class'])? " {$field['class']}": "")."' type='text' name='{$field['id']}' id='{$field['id']}' value='{$meta}' size='8' />";
       echo "<input type='button' class='at-color-select button' rel='{$field['id']}' value='" . __( 'Select a color' ,'apc') . "'/>";
@@ -2079,6 +2078,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
     $this->show_field_end($field, $meta);
     
   }
+
 
   /**
    * Show Checkbox List Field
