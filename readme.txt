@@ -3,7 +3,7 @@ Contributors:Narinder singh
 Donate link: http://www.cooltimeline.com
 Tags:timelines, wp timeline,responsive timeline,timeline,time,simple timeline,timeline for wordpress ,timeline responsive,Lifestream
 Requires at least: 3.9
-Stable tag:1.0.6
+Stable tag:1.0.7
 Tested up to: 4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -66,6 +66,9 @@ Cool Timeline express displays best on full width pages, but is not limited to t
 5. Cool timeline style settings section.
 
 == Changelog ==
+= 1.0.7 =
+* Fixed:Minor Fixes.
+
 = 1.0.6 =
 * Fixed:Date issues
 * Fixed:styles settings issue

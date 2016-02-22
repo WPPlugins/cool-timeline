@@ -58,7 +58,7 @@ if (!class_exists('CoolTimeline_Template')) {
 			
 			wp_enqueue_script('bootstrap-js');
             wp_enqueue_style('bootstrap-css');
-			wp_enqueue_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css');
+			//wp_enqueue_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css');
 			
             $attribute = shortcode_atts(array(
                 'class' => 'caption',
@@ -398,7 +398,7 @@ if (!class_exists('CoolTimeline_Template')) {
 				}
 			}
 			wp_register_style('ctl_styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.css',null, null,'all' );
-			
+			wp_enqueue_style('ctl_styles');
 	}
 
 	
