@@ -11,7 +11,7 @@ h4.events-heading {
   color: #fff;
   text-transform: uppercase;
 }
-
+.cool_timeline .timeline-main-title{text-align:center;}
 .events .small ,.event-description {
   padding:10px;
 }

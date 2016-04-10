@@ -3,8 +3,8 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.0.7
-  Author: CoolHappy
+  Version:1.0.8
+  Author: Narinder singh
   Author URI:http://www.cooltimeline.com
   License: GPL2
   License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,7 +30,7 @@
 
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT'))
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.7');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.0.8');
      define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
      define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -142,12 +142,6 @@ if (!class_exists('Cool_Timeline')) {
                 'h5' => 'H5',
                 'h6' => 'H6'), array('name' => __('Title Heading Tag ', 'apc'), 'std' => array('h1'), 'desc' => __('', 'apc')));
 
-            //select field
-        /*    $options_panel->addSelect('title_pos', array('left' => 'Left',
-                'right' => 'Right',
-                'center' => 'Center'), array('name' => __('Title Position', 'apc'), 'std' => array('center'), 'desc' => __('', 'apc')));
-			*/
-			
             $options_panel->addText('post_per_page', array('name' => __('Number of post to display ', 'apc'), 'std' => 10, 'desc' => __('', 'apc')));
 			$options_panel->addText('content_length', array('name' => __('Content Length ', 'apc'), 'std' => 50, 'desc' => __('', 'apc')));
 			//Image field
@@ -162,7 +156,15 @@ if (!class_exists('Cool_Timeline')) {
 			
 			$options_panel->addRadio('posts_orders', array('DESC' => 'DESC',
                 'ASC' => 'ASC'), array('name' => __('Stories Order ?', 'apc'), 'std' => array('DESC'), 'desc' => __('', 'apc')));
-
+			
+			$options_panel->addRadio('disable_months', array('yes' => 'Yes',
+                'no' => 'no'), array('name' => __('Disable Stoires Months ?', 'apc'), 'std' => array('no'), 'desc' => __('', 'apc')));
+			
+			$options_panel->addRadio('title_alignment', array('left' => 'Left',
+                'center' => 'Center','right'=>'Right'), array('name' => __('Title Alignment ?', 'apc'), 'std' => array('center'), 'desc' => __('', 'apc')));
+			//select field
+           
+           
 			 /**
 			   *Editor options:
 			   *WYSIWYG (tinyMCE editor)
