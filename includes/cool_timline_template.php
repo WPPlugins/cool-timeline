@@ -81,7 +81,7 @@ if (!class_exists('CoolTimeline_Template')) {
 			$ctl_no_posts= isset($ctl_options_arr['no_posts'])?$ctl_options_arr['no_posts']:"No timeline post found";
 			$ctl_content_length = $ctl_options_arr['content_length'];
 			$ctl_posts_orders = $ctl_options_arr['posts_orders']?$ctl_options_arr['posts_orders']:"DESC";
-			$disable_months = $ctl_options_arr['disable_months']?$ctl_options_arr['disable_months']:"no";
+			$disable_months =isset($ctl_options_arr['disable_months'])?$ctl_options_arr['disable_months']:"no";
 			$title_alignment = $ctl_options_arr['title_alignment']?$ctl_options_arr['title_alignment']:"center";
 		
 			//$ctl_posts_order='date';
@@ -387,7 +387,7 @@ if (!class_exists('CoolTimeline_Template')) {
 			if ( $font == 'Raleway' )
 				$font = 'Raleway:100';
 			$font = str_replace(" ", "+", $font);
-			wp_enqueue_style( "ctl_gfonts$font", "http://fonts.googleapis.com/css?family=$font", false, null, 'all' );
+			wp_enqueue_style( "ctl_gfonts$font", "https://fonts.googleapis.com/css?family=$font", false, null, 'all' );
 			wp_enqueue_style( "ctl_default_fonts","https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800",false,null,'all');
 		
 			/*

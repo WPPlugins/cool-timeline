@@ -1,9 +1,9 @@
 ﻿=== Cool Timeline ===
-Contributors:CoolHappy
+Contributors:narinder-singh
 Donate link: http://www.cooltimeline.com
 Tags:timeline plugin, cool timeline, timeline pro, express timeline, ultimate timeline, history timeline, achievements timeline, animated timeline, company timeline, biography, events timeline, life achievements, lifestream, log, our story, personal timeline, responsive timeline, simple timeline, story, story timeline, timeline, timeline for wordpress, timelines, wordPress timeline plugin, storyline, wp timeline
 Requires at least: 3.9
-Stable tag:1.1.1
+Stable tag:1.1.2
 Tested up to:4.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -103,6 +103,12 @@ Cool Timeline express displays best on full width pages, but is not limited to t
 7. Cool timeline PRO Horizontal view.
 
 == Changelog ==
+= 1.1.2 =
+* Fixed:Cannot load cool_timeline_page. 
+* Fixed:Unable to access plugin settings page when you have mentioned  define('DISALLOW_FILE_MODS',true); contant in wp-config file.
+* Fixed:IE-11 images issue. 
+* Enhancement:Migrates google fonts from http to https. 
+
 = 1.1.1 =
 * Fixed:Minor bug fixings.
 
