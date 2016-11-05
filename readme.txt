@@ -3,7 +3,7 @@ Contributors:narinder-singh
 Donate link: http://www.cooltimeline.com
 Tags:timeline plugin, cool timeline, timeline pro, timeline, ultimate timeline, history timeline, achievements timeline, animated timeline, company timeline, biography, events timeline, life achievements, lifestream, log, our story, personal timeline, responsive timeline, simple timeline, story, story timeline, timeline, timeline for wordpress, timelines, wordPress timeline plugin, storyline, wp timeline
 Requires at least: 3.9
-Stable tag:1.1.3
+Stable tag:1.1.4
 Tested up to:4.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,11 @@ Cool Timeline is a responsive WordPress pure HTML & CSS <strong>Timeline Plugin<
 
 
 <blockquote>
-Check <strong>Timeline</strong> Demo:- <a href="http://www.cooltimeline.com">http://www.cooltimeline.com</a>
+Check <strong>Timeline</strong> PRO Demo:- <a href="http://www.cooltimeline.com">http://www.cooltimeline.com</a>
+</blockquote>
+
+<blockquote>
+Check <strong>Timeline</strong> Free Demo:- <a href="http://free.cooltimeline.com">http://free.cooltimeline.com</a>
 </blockquote>
 
 
@@ -71,8 +75,9 @@ Cool timeline free version has many limitations so we created a pro version of t
 <blockquote>
 Buy Cool Timeline Pro:- <a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy">https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy</a>
 </blockquote>
-
-
+<italic>
+"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( https://wordpress.org/plugins/timeline-express/ ), But we have modified this code after version 1.1.4"
+</italic>
 == Installation ==
 
 There are 3 ways to install Cool Timeline inside your wordpress website.
@@ -105,7 +110,8 @@ For Pro demo please check - www.cooltimeline.com/#cool-demos
 7. Cool timeline PRO Horizontal view.
 
 == Changelog ==
-
+= 1.1.4 =
+* Enhancement:Added new shortcode generator.
 = 1.1.3 =
 * Enhancement: Plugin documentation, demo and screenshots.
 

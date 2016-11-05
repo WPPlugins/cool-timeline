@@ -3,7 +3,7 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.1.3
+  Version:1.1.4
   Author:narinder-singh
   Author URI:http://www.cooltimeline.com
   License: GPL2
@@ -27,7 +27,7 @@
  */
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT'))
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.3');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.4');
      define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
      define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
  	 
@@ -58,10 +58,10 @@ if (!class_exists('Cool_Timeline')) {
             $plugin = plugin_basename(__FILE__);
             add_filter("plugin_action_links_$plugin", array($this, 'plugin_settings_link'));
             
-			// add a tinymce button that generates our shortcode for the user
+			
 			add_action( 'admin_head', array( &$this , 'ctl_add_tinymce' ) );
-			add_image_size( 'ctl_avatar', 250, 250,true ); // Hard crop left top
-            // Register a new custom image size
+			add_image_size( 'ctl_avatar', 250, 250,true );
+  
             add_image_size('cool_timeline_custom_size', '350', '120', true);
             
 
@@ -253,34 +253,23 @@ if (!class_exists('Cool_Timeline')) {
 
         }
 
-        /* TinyMCE Button Functions */
-			 
-        // register our button for the custom post type
-         public function ctl_add_tinymce() {
+		public function ctl_add_tinymce() {
             global $typenow;
-            // only on Post Type: post and page
+         
             if( ! in_array( $typenow, array( 'page' , 'post' ) ) )
                     return;
             add_filter( 'mce_external_plugins', array( &$this , 'ctl_add_tinymce_plugin' ) );
             add_filter( 'mce_buttons', array( &$this , 'ctl_add_tinymce_button' ) );
                  }
-
-         // inlcude the js for tinymce
-        public function ctl_add_tinymce_plugin( $plugin_array ) {
-            $plugin_array['cool_timeline'] = plugins_url( 'cool-timeline/includes/js/cooltimeline-button-script.js' );
-            // Print all plugin js path
-            // var_dump( $plugin_array );
-            return $plugin_array;
-    }
-
-        // Add the button key for address via JS
-        function ctl_add_tinymce_button( $buttons ) {
-            array_push( $buttons, 'cool_timeline_shortcode_button' );
-            // Print all buttons
-            // var_dump( $buttons );
-            return $buttons;
-    }
-        // end tinymce button functions           
+			public function ctl_add_tinymce_plugin( $plugin_array ) {
+            $plugin_array['cool_timeline'] = plugins_url( 'cool-timeline/includes/js/tinymce-custom-btn.js' );
+			return $plugin_array;
+			}
+		function ctl_add_tinymce_button( $buttons ) {
+            array_push( $buttons, 'cool_timeline_btn' );
+			return $buttons;
+			}
+          
             
        	/**
          * Activate the plugin
