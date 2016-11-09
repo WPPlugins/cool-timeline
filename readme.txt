@@ -1,9 +1,9 @@
 ﻿=== Cool Timeline ===
 Contributors:narinder-singh
 Donate link: http://www.cooltimeline.com
-Tags:timeline plugin, cool timeline, timeline pro, timeline, ultimate timeline, history timeline, achievements timeline, animated timeline, company timeline, biography, events timeline, life achievements, lifestream, log, our story, personal timeline, responsive timeline, simple timeline, story, story timeline, timeline, timeline for wordpress, timelines, wordPress timeline plugin, storyline, wp timeline
-Requires at least: 3.9
-Stable tag:1.1.4
+Tags : history, timeline, events, process, dates, story, time, cool timeline, vertical, milestone, stories
+Stable tag:1.1.5
+Requires at least:3.5
 Tested up to:4.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -76,7 +76,7 @@ Cool timeline free version has many limitations so we created a pro version of t
 Buy Cool Timeline Pro:- <a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy">https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy</a>
 </blockquote>
 <italic>
-"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( https://wordpress.org/plugins/timeline-express/ ), But we have modified this code after version 1.1.4"
+"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( https://wordpress.org/plugins/timeline-express/ ), But we have removed this code after version 1.1.4"
 </italic>
 == Installation ==
 
