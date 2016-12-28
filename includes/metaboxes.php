@@ -92,7 +92,7 @@ function ctl_right_section($post, $callback){
 	<strong class="ctl_add_head">Leave A Review</strong>';
 	$pro_add .='<div><a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/stars5.png"></a></div>';
 
-	$pro_add .='</div><hr><div><strong class="ctl_add_head">Upgrade to Pro version</strong><a target="_blank" href="http://www.cooltimeline.com"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/6-buy-cool-timeline.png"></a></div>';
+	$pro_add .='</div><hr><div><strong class="ctl_add_head">Upgrade to Pro version</strong><a target="_blank" href="http://www.cooltimeline.com"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="http://www.cooltimeline.com/downloads/buy-now-cool-timeline-pro"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/6-buy-cool-timeline.png"></a></div>';
 	echo $pro_add ;
 }
 

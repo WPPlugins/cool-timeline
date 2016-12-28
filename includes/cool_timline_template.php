@@ -192,7 +192,7 @@ if (!class_exists('CoolTimeline_Template')) {
 					   if($cont_size_cls=="full"){
 								$ctl_html.='<div class="full-width"><img  width="100%" class="events-object" src="'.$ctl_thumb_url.'"></div>';
 							}else{
-							$ctl_html.='<div class="pull-left"><img  class="events-object img-responsive left_small" src="'.$ctl_thumb_url.'"></div>';
+							$ctl_html.='<div class="pull-left"><img  width="100%"  class="events-object img-responsive left_small" src="'.$ctl_thumb_url.'"></div>';
 							}
 						}
 					

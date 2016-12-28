@@ -1,10 +1,10 @@
 ﻿=== Cool Timeline ===
-Contributors:narinder-singh
+Contributors: narinder-singh,satindersingh
+Tags: history, timeline, events, process, dates, story, time, cool timeline, vertical, milestone, stories
 Donate link: http://www.cooltimeline.com
-Tags : history, timeline, events, process, dates, story, time, cool timeline, vertical, milestone, stories
-Stable tag:1.1.5
-Requires at least:3.5
-Tested up to:4.6.1
+Requires at least: 3.5
+Tested up to: 4.7
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,10 +73,10 @@ Cool timeline free version has many limitations so we created a pro version of t
 </ul>
 
 <blockquote>
-Buy Cool Timeline Pro:- <a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy">https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy</a>
+Buy Cool Timeline Pro:- <a href="http://www.cooltimeline.com/product/cool-timeline-pro">http://www.cooltimeline.com/product/cool-timeline-pro</a>
 </blockquote>
 <italic>
-"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( https://wordpress.org/plugins/timeline-express/ ), But we have removed this code after version 1.1.4"
+"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( <a href="https://wordpress.org/plugins/timeline-express/">timeline-express</a> ), But we have removed this code after version 1.1.4"
 </italic>
 == Installation ==
 
@@ -97,6 +97,7 @@ Year starts from 1970 in free version but in pro version you can choose any hist
 = Can I see online demo? =
 
 Yes, Check free version demo at - http://free.cooltimeline.com
+
 For Pro demo please check - www.cooltimeline.com/#cool-demos
 
 
@@ -110,6 +111,11 @@ For Pro demo please check - www.cooltimeline.com/#cool-demos
 7. Cool timeline PRO Horizontal view.
 
 == Changelog ==
+= 1.1.6 =
+* Enhancement: IE imageproblem fixed
+* Fixed :Minor styling fixes.
+= 1.1.5 =
+Enhancement:Minor bug fixings
 = 1.1.4 =
 * Enhancement:Added new shortcode generator.
 = 1.1.3 =

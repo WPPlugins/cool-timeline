@@ -670,7 +670,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
         <div style="float:left">'."\n";
 		
         echo apply_filters('admin_page_class_before_title','');
-        echo '<h2><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/cooltimeline.png"> '.apply_filters('admin_page_class_h2',$this->args['page_title']).'</h2>'."\n".((isset($this->args['page_header_text']))? $this->args['page_header_text'] : '').' 
+        echo '<h1><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/cooltimeline.png"> '.apply_filters('admin_page_class_h2',$this->args['page_title']).'&nbsp;&nbsp;&nbsp; <small style="font-size:12px;">V '.COOL_TIMELINE_VERSION_CURRENT.'</small></h1>'."\n".((isset($this->args['page_header_text']))? $this->args['page_header_text'] : '').' 
         </div>'."\n".'
         <div style="float:right;margin:32px 0 0 0">'."\n".'
           <input type="submit" style="margin-left: 25px;" value="'.esc_attr(__('Save Changes','apc')).'" name="Submit" class="'.apply_filters('admin_page_class_submit_class', 'btn-info').' btn"><br><br>
@@ -805,7 +805,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
     <hr>
     <div><h2 class="ctl_add_head">Upgrade to Pro version</h2>
     <a target="_blank" href="http://www.cooltimeline.com">
-    <img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy"><img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/6-buy-cool-timeline.png"></a></div>
+    <img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/7-cool-timeline-demos.png"></a> <a target="_blank" href="http://www.cooltimeline.com/downloads/buy-now-cool-timeline-pro"><img src="' . COOL_TIMELINE_PLUGIN_URL . '/images/6-buy-cool-timeline.png"></a></div>
     </div>';
     do_action('admin_page_class_after_page');
     }
