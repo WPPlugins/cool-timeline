@@ -327,7 +327,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
         'capability' => 'manage_optionss',
         'menu_title' => '',
         'id'         => 'id',
-        'icon_url'   =>'',
+       'icon_url'   => COOL_TIMELINE_PLUGIN_URL.'/images/timeline-icon-222.png',
         'position'   => null
       );
 
@@ -792,6 +792,8 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
    <h2 class="ctl_add_head">Cool Timeline PRO features</h2>
 <ul style="list-style:disc;margin: 2px 16px;">
 <li>Create multiple timeline stories</li>
+<li>3 New designs (Flat, Elegant,Classic).</li>
+<li>Create Category Specific Blog posts / <br> Content Timeline</li>
 <li>Horizontal timeline</li>
 <li>Historical dates - (starting from 1000)</li>
 <li>Multiple timeline skins (light, dark & multicolor)</li>
@@ -800,7 +802,7 @@ if ( ! class_exists( 'BF_Admin_Page_Class') ) :
 <li>Beautiful <strong>timeline</strong> scrolling navigation</li>
 <li>Add slider & video inside timeline</li>
 <li>Stories category management</li>
-<li>Add icons inside timeline</li>
+<li>Visual Composer support/ Addon</li>
 </ul>
     <hr>
     <div><h2 class="ctl_add_head">Upgrade to Pro version</h2>

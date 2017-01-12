@@ -54,7 +54,7 @@ if(!class_exists('CoolTimeline_Posttype'))
                             'exclude_from_search' => false,
                             'publicly_queryable'  => true,
                             'capability_type'     => 'page',
-							//'menu_icon'=>COOL_TIMELINE_PLUGIN_URL.'/images/cooltimeline.png',
+						       'menu_icon'=>COOL_TIMELINE_PLUGIN_URL.'/images/timeline-icon-222.png',
                     );
                     register_post_type( 'cool_timeline', $args );
 

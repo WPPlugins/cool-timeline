@@ -3,8 +3,8 @@ Contributors: narinder-singh,satindersingh
 Tags: history, timeline, events, process, dates, story, time, cool timeline, vertical, milestone, stories
 Donate link: http://www.cooltimeline.com
 Requires at least: 3.5
-Tested up to: 4.7
-Stable tag: 1.1.6
+Tested up to: 4.7.1
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,8 +39,6 @@ Check <strong>Timeline</strong> Free Demo:- <a href="http://free.cooltimeline.co
 
 
 <blockquote>
-Cool timeline free version has many limitations so we created a pro version of this plugin - <strong>Cool Timeline Pro</strong>
-
 <h4>Cool Timeline Pro Features</h4>
 <ul>
 <li>Create multiple timeline stories</li>
@@ -111,6 +109,22 @@ For Pro demo please check - www.cooltimeline.com/#cool-demos
 7. Cool timeline PRO Horizontal view.
 
 == Changelog ==
+<h4>Version 1.1.7 |12/1/2017</h4>
+<ul>
+ 	<li>Added:- Added brand new designs for default timeline</li>
+ 	<li>Added:- Translation ready and translated in 4 languages(German,French,Indonesian ,Italian)</li>
+ 	<li>Added:- Added one sided timeline</li>
+	<li>Added:-Show timeline images in pop-up or link to full story</li>
+	<li>Added:-Cool Animation effects</li>
+ 	<li>Added:-Simple timeline without year circle</li>
+	<li>Added:-You can easily set icons in your stories.</li>
+	<li>Added:-Pagination to limit the number of stories displayed for a large timeline</li>
+ 	<li>Added:-Custom stories date format feature in shortcode generator</li>
+ 	<li>Imporved:-Improved over all CSS of timeline</li>
+ 	<li>Fixed:-Minor bug fixings</li>
+ 	<li>Improved:- Improved frontend script</li>
+ 	<li>compatibility:- compatibility with Wordpress 4.7.1 and twenty seventeen theme</li>
+</ul>
 = 1.1.6 =
 * Enhancement: IE imageproblem fixed
 * Fixed :Minor styling fixes.

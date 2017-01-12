@@ -3,13 +3,13 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.1.6
-  Author:narinder-singh
+  Version:1.1.7
+  Author:narinder-singh,satinder-singh
   Author URI:http://www.cooltimeline.com
   License: GPL2
   License URI: https://www.gnu.org/licenses/gpl-2.0.html
   Domain Path: /languages
-  Text Domain: cool_timeline
+  Text Domain:cool-timeline
  */
 
 /*
@@ -22,20 +22,20 @@
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  GNU General Public License for more details.
-  In creation of Cool Timeline free version, we are also thankful 
-  to Timeline Express plugin creators. Some of our short-code generator 
-  code was inspired by Timeline Express 
-  But we have removed this code after version 1.1.4"
+  GNU General Public License for more details."
 
  * 
  */
 /** Configuration * */
-if (!defined('COOL_TIMELINE_VERSION_CURRENT'))
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.6');
-     define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-     define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
- 	 
+if (!defined('COOL_TIMELINE_VERSION_CURRENT')){
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.7');
+}
+
+define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+    define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+ 	define( 'FA_DIR', plugin_dir_path( __FILE__ ).'/fa-icons/' );
+	define( 'FA_URL', plugin_dir_url( __FILE__ ).'/fa-icons/'  );
+
 if (!class_exists('Cool_Timeline')) {
 
     class Cool_Timeline {
@@ -48,35 +48,48 @@ if (!class_exists('Cool_Timeline')) {
             $this->plugin_path = plugin_dir_path(__FILE__);
          
             // cooltimeline post type
-           require plugin_dir_path(__FILE__) . 'includes/cool_timeline_posttype.php';
+           require COOL_TIMELINE_PLUGIN_DIR . 'includes/cool_timeline_posttype.php';
             $cool_timeline_posttype = new CoolTimeline_Posttype();
 
             //metaboxes for cooltimeline post type
-            require plugin_dir_path(__FILE__) . 'includes/metaboxes.php';
-
+            include_once COOL_TIMELINE_PLUGIN_DIR . 'includes/metaboxes.php';
+      			include COOL_TIMELINE_PLUGIN_DIR .'fa-icons/fa-icons-class.php';
+      			new Ctl_Fa_Icons();
+            // Include other PHP scripts
+            add_action( 'init', array( $this, 'include_files' ) );
             /*
              * View
              */
-            require plugin_dir_path(__FILE__) . 'includes/cool_timline_template.php';
+
+            include_once COOL_TIMELINE_PLUGIN_DIR . 'includes/ctl-helper-functions.php';
+            require COOL_TIMELINE_PLUGIN_DIR . 'includes/cool_timline_template.php';
+       
+
             new CoolTimeline_Template();
+            add_action('wp_enqueue_scripts','ctl_custom_style');
+
 
             $plugin = plugin_basename(__FILE__);
             add_filter("plugin_action_links_$plugin", array($this, 'plugin_settings_link'));
-            
-			
-			add_action( 'admin_head', array( &$this , 'ctl_add_tinymce' ) );
-			add_image_size( 'ctl_avatar', 250, 250,true );
-  
+           
+      			add_action( 'admin_head', array( &$this , 'ctl_add_tinymce' ) );
+      			add_image_size( 'ctl_avatar', 250, 250,true );
+        
             add_image_size('cool_timeline_custom_size', '350', '120', true);
-            
-
+            add_action( 'admin_enqueue_scripts',array( &$this , 'load_ctdp_admin_style_script'));
+			      add_action('plugins_loaded', array(&$this, 'clt_load_plugin_textdomain'));
+			//Fixed bridge theme confliction using this action hook
+            add_action( 'wp_print_scripts', array(&$this,'ctl_deregister_javascript'), 100 );
+      
             //include the main class file
             require_once(plugin_dir_path(__FILE__) ."admin-page-class/admin-page-class.php");
             $this->ctl_option_panel();
         }
+		
+       function clt_load_plugin_textdomain() {
 
-       
-
+              $rs = load_plugin_textdomain('cool-timeline', FALSE, basename(dirname(__FILE__)) . '/languages/');
+          }
 
         // Add the settings link to the plugins page
         function plugin_settings_link($links) {
@@ -91,7 +104,7 @@ if (!class_exists('Cool_Timeline')) {
              */
             $config = array(
                 'menu' => array('top' => 'cool_timeline'), //sub page to settings page
-                'page_title' => __('Cool Timeline', 'apc'), //The name of this page 
+                'page_title' => __('Cool Timeline','apc'), //The name of this page 
                 'capability' => 'manage_options', // The capability needed to view the page 
                 'option_group' => 'cool_timeline_options', //the name of the option to create in the database
                 'id' => 'cool_timeline_page', // meta box id, unique per page
@@ -121,7 +134,7 @@ if (!class_exists('Cool_Timeline')) {
             /**
              * Open admin page first tab
              */
-    $options_panel->OpenTab('options_1');
+           $options_panel->OpenTab('options_1');
 
             /**
              * Add fields to your admin page first tab
@@ -161,22 +174,10 @@ if (!class_exists('Cool_Timeline')) {
 			$options_panel->addRadio('posts_orders', array('DESC' => 'DESC',
                 'ASC' => 'ASC'), array('name' => __('Stories Order ?', 'apc'), 'std' => array('DESC'), 'desc' => __('', 'apc')));
 			
-			//select field
-           
-           
-			 /**
-			   *Editor options:
-			   *WYSIWYG (tinyMCE editor)
-			   *Syntax code editor (css,html,js,php)
-			   */
-			 
-			  //title
-			//  $options_panel->Title(__("Editor Options","apc"));
-			  //wysiwyg field
-			  $options_panel->addWysiwyg('no_posts',array('name'=> __('No Timeline Posts content','apc'), 'desc' => __('','apc')));
-			
 
-	$options_panel->CloseTab();
+			 $options_panel->addCode('custom_styles', array('name' => 'Custom Styles', 'syntax' => 'css'));
+
+	     $options_panel->CloseTab();
 
           /**
            * Open admin page 2 tab
@@ -203,14 +204,14 @@ if (!class_exists('Cool_Timeline')) {
           ));
 
           //Color field
-          $options_panel->addColor('content_bg_color',array('name'=> __('Story Background Color','apc'),'std'=>'#000000', 'desc' => __('','apc')));
+          $options_panel->addColor('content_bg_color',array('name'=> __('Story Background Color','apc'),'std'=>'#c9dfe8', 'desc' => __('','apc')));
 
-          $options_panel->addColor('circle_border_color',array('name'=> __('Circle Color','apc'),'std'=>'#000000', 'desc' => __('','apc')));
+          $options_panel->addColor('circle_border_color',array('name'=> __('Circle Color','apc'),'std'=>'#38aab7', 'desc' => __('','apc')));
 
-          $options_panel->addColor('line_color',array('name'=> __('Line Color','apc'),'std'=>'#000000', 'desc' => __('','apc')));
+          $options_panel->addColor('line_color',array('name'=> __('Line Color','apc'),'std'=>'#025149', 'desc' => __('','apc')));
           //Color field
-          $options_panel->addColor('first_post',array('name'=> __('First Color','apc'),'std'=>'#000000', 'desc' => __('','apc')));
-          $options_panel->addColor('second_post',array('name'=> __('Second Color','apc'),'std'=>'#000000', 'desc' => __('','apc')));
+          $options_panel->addColor('first_post',array('name'=> __('First Color','apc'),'std'=>'#29b246', 'desc' => __('','apc')));
+          $options_panel->addColor('second_post',array('name'=> __('Second Color','apc'),'std'=>'#ce792f', 'desc' => __('','apc')));
    $options_panel->CloseTab();
 
 
@@ -221,13 +222,13 @@ if (!class_exists('Cool_Timeline')) {
 			
 			//title
             $options_panel->Title(__("Typography Settings", "apc"));
-            $options_panel->addTypo('main_title_typo', array('name' => __("Main Title", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'arial', 'style' => 'normal'), 'desc' => __('', 'apc')));
-            $options_panel->addTypo('post_title_typo', array('name' => __("Story Title", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'arial', 'style' => 'normal'), 'desc' => __('', 'apc')));
+            $options_panel->addTypo('main_title_typo', array('name' => __("Main Title", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'Montserrat', 'style' => 'normal'), 'desc' => __('', 'apc')));
+            $options_panel->addTypo('post_title_typo', array('name' => __("Story Title", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'Montserrat', 'style' => 'normal'), 'desc' => __('', 'apc')));
 			
 				$options_panel->addRadio('post_title_text_style', array('lowercase' => 'Lowercase',
                 'uppercase' => 'Uppercase','capitalize'=>'Capitalize'), array('name' => __('Story Title Style ?', 'apc'), 'std' => array('capitalize'), 'desc' => __('', 'apc')));
 				
-            $options_panel->addTypo('post_content_typo', array('name' => __("Post Content", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'arial', 'style' => 'normal'), 'desc' => __('', 'apc')));
+            $options_panel->addTypo('post_content_typo', array('name' => __("Post Content", "apc"), 'std' => array('size' => '14px', 'color' => '#000000', 'face' => 'Montserrat', 'style' => 'normal'), 'desc' => __('', 'apc')));
            
 		
 	
@@ -235,29 +236,42 @@ if (!class_exists('Cool_Timeline')) {
 
           $options_panel->OpenTab('options_4');
 
-         $options_panel->addParagraph(__('<div class="advance_options"><a target="_blank" href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/timeline-pro-buy.png"></a></div>', "apc"));
+         $options_panel->addParagraph(__('<div class="advance_options"><a target="_blank" href="https://codecanyon.net/item/cool-timeline-pro-wordpress-responsive-timeline-plugin/17046256?ref=CoolHappy"><img src="'.COOL_TIMELINE_PLUGIN_URL.'/images/timeline-pro-buy.png"></a></div>', "cool-timeline"));
     $options_panel->CloseTab();
-		
-		
-  //Now Just for the fun I'll add Help tabs
-            $options_panel->HelpTab(array(
-                'id' => 'tab_id',
-                'title' => __('My help tab title', 'apc'),
-                'content' => '<p>' . __('This is my Help Tab content', 'apc') . '</p>'
-            ));
-            $options_panel->HelpTab(array(
-                'id' => 'tab_id2',
-                'title' => __('My 2nd help tab title', 'apc'),
-                'callback' => 'help_tab_callback_demo'
-            ));
+		   }
+function load_ctdp_admin_style_script($hook) {
+			if( 'post.php' != $hook && 'post-new.php' != $hook)
+				return;
+			if( apply_filters( 'add_ctdp_timepicker_js', true ) ){
+				wp_enqueue_script( 'timepicker-js', COOL_TIMELINE_PLUGIN_URL . 'js/jquery-ui-timepicker-addon.js', array( 'jquery-ui-datepicker' ) );
+			}
+			if( apply_filters( 'add_ctdp_js', true ) ){
+				wp_enqueue_script( 'ctdp-js', COOL_TIMELINE_PLUGIN_URL . 'js/ctdp.js', array( 'timepicker-js' ) );
+			}
+			if( apply_filters( 'add_ctdp_css', true ) ){
+				wp_enqueue_style( 'ctdp-css', COOL_TIMELINE_PLUGIN_URL . 'css/ctdp.css' );
+			}
+		}
+       /*
+        * Fixed Bridge theme confliction
+        */
+        function ctl_deregister_javascript() {
 
-            //help tab callback function
-            function help_tab_callback_demo() {
-                echo '<p>' . __('This is my 2nd Help Tab content from a callback function', 'apc') . '</p>';
+            if(is_admin()) {
+                $screen = get_current_screen();
+                if ($screen->base == "toplevel_page_cool_timeline_page") {
+                    wp_deregister_script('default');
+                }
             }
-
         }
-
+		 public function include_files() {
+            // Files specific for the front-ned
+            if ( ! is_admin() ) {
+                // Load template tags (always last)
+                include COOL_TIMELINE_PLUGIN_DIR .'fa-icons/includes/template-tags.php';
+            }
+        }
+		
 		public function ctl_add_tinymce() {
             global $typenow;
          
@@ -295,11 +309,31 @@ if (!class_exists('Cool_Timeline')) {
         } //end class
 
     }
+function get_current_post_type() {
+    global $post, $typenow, $current_screen;
 
+ 
+    if ( $post && $post->post_type )
+        return $post->post_type;
+
+  
+    elseif( $typenow )
+        return $typenow;
+
+   
+    elseif( $current_screen && $current_screen->post_type )
+        return $current_screen->post_type;
+
+  
+    elseif( isset( $_REQUEST['post_type'] ) )
+        return sanitize_key( $_REQUEST['post_type'] );
+
+  
+    return null;
+}
     // Installation and uninstallation hooks
     register_activation_hook(__FILE__, array('Cool_Timeline', 'activate'));
     register_deactivation_hook(__FILE__, array('Cool_Timeline', 'deactivate'));
 
     // instantiate the plugin class
     $cool_timeline = new Cool_Timeline();
-    ?>
