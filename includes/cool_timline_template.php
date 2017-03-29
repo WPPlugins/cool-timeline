@@ -13,14 +13,14 @@ if (!class_exists('CoolTimeline_Template')) {
             add_action('wp_enqueue_scripts', array(&$this, 'ctl_load_scripts_styles'));
 			
 			// Call actions and filters in after_setup_theme hook
-			add_action( 'after_setup_theme',array(&$this, 'ctl_custom_read_more') );
+			add_action( 'after_setup_theme',array(&$this, 'ctl_crm'),999 );
 
-			add_filter('excerpt_length', array(&$this, 'ctl_custom_excerpt_length'), 999);
+			add_filter('excerpt_length', array(&$this, 'ctl_f_custom_excerpt_length'), 999);
         }
 		
-		function ctl_custom_read_more() {
+		function ctl_crm() {
 		   // add more link to excerpt
-		   function ctl_custom_excerpt_more($more) {
+		   function ctl_f_custom_excerpt_length($more) {
 			  global $post;
 			   $ctl_options_arr = get_option('cool_timeline_options');
 				if ($post->post_type == 'cool_timeline' && !is_single() ){
@@ -31,9 +31,9 @@ if (!class_exists('CoolTimeline_Template')) {
 				  	return $more;
 				 }
 			}
-			add_filter('excerpt_more', 'ctl_custom_excerpt_more', 999);
+			add_filter('excerpt_more', 'ctl_f_custom_excerpt_length', 999);
 		}
-		function ctl_custom_excerpt_length( $length ) {
+		function ctl_f_custom_excerpt_length( $length ) {
 			global $post;
 			$ctl_options_arr = get_option('cool_timeline_options');
 			$ctl_content_length = $ctl_options_arr['content_length']?$ctl_options_arr['content_length']:100;
@@ -123,13 +123,17 @@ if (!class_exists('CoolTimeline_Template')) {
             //$ctl_title_pos = $ctl_title_pos ? $ctl_title_pos : 'left';
             $ctl_content_length ? $ctl_content_length : 100;
 			
-			
+
 			$display_year = '';
 			if($attribute['date-format']){
 				$df=$attribute['date-format'];
-			$p_format =__("$df",'cool_timeline');
-			}else{
-            $p_format =__('F j','cool-timeline');
+				if($attribute['date-format']=="default"){
+                $p_format =__('F j','cool-timeline');
+				}else{
+				 $p_format =__("$df",'cool_timeline');
+				}
+		 }else{
+ 				$p_format =__('F j','cool-timeline');
 			}
 			$format =__('d/M/Y','cool-timeline');
 			$wrp_cls='';
@@ -170,7 +174,7 @@ if (!class_exists('CoolTimeline_Template')) {
 			} else {
 				$args['posts_per_page'] = $ctl_post_per_page;
 			}
-			$paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
+			$args['paged']= (get_query_var('paged')) ? get_query_var('paged') : 1;
 			
 			
 			$i = 0;
@@ -236,8 +240,7 @@ if (!class_exists('CoolTimeline_Template')) {
 					} else {
 					$even_odd = "odd";
 					}
-				
-				
+					
 					$posted_date=get_the_date(__($p_format,'cool-timeline'));
 					
 					   if($cont_size_cls=="full"){
@@ -255,7 +258,7 @@ if (!class_exists('CoolTimeline_Template')) {
 							$st_cls='default-layout';
 						}
 				$ctl_html .='<!-- .timeline-post-start-->';
-				$ctl_html .='<div id="story-'.$post->ID.'" class="timeline-post ' . $even_odd . ' ' . $post_skin_cls .' '.$clt_icons .' post-'.$post->ID.'">';
+				$ctl_html .='<div id="story-'.$p_id.'" class="timeline-post ' . $even_odd . ' ' . $post_skin_cls .' '.$clt_icons .' post-'.$p_id.'">';
 				
 				$ctl_html .='<div class="timeline-meta">';
 				if($disable_months=="no"){
@@ -289,7 +292,7 @@ if (!class_exists('CoolTimeline_Template')) {
      $ctl_html .= '<div class="ctl_info event-description ' . $cont_size_cls . '">';
      
 	 if (isset($ctl_thumb_url) && !empty($ctl_thumb_url)) {
-			$img_f_url = wp_get_attachment_url(get_post_thumbnail_id($post->ID));
+			$img_f_url = wp_get_attachment_url(get_post_thumbnail_id($p_id));
 
             $story_img_link = '<a title="' . get_the_title() . '"  href="' . $img_f_url . '" class="ctl_prettyPhoto">';
             $s_l_close='</a>';

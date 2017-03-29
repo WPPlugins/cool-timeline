@@ -3,8 +3,8 @@ Contributors: narinder-singh,satindersingh
 Tags:cool timeline, dates, events, history, milestone, process, stories, story, time, timeline, vertical, program, appointments, about
 Donate link: http://www.cooltimeline.com
 Requires at least: 3.5
-Tested up to: 4.7.1
-Stable tag: 1.1.8
+Tested up to: 4.7.3
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,13 +13,11 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 
 == Description ==
 <p>Cool Timeline is a responsive <strong>WordPress</strong> pure HTML & CSS <strong>Timeline Plugin</strong> that allows you to create beautiful vertical <strong>history timeline</strong>. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date. You can easily show timeline on any page of your website using shortcode - <strong>[cool-timeline]</strong></p>
-
-<p>You can show your events, appointments, concerts, stories, future & history happenings using <strong>Cool Timeline plugin</strong> on your site.</p>
-
 <h4>Check Cool Timeline Demos</h4>
 <blockquote>
 <p><a href="http://www.cooltimeline.com/#cool-demos" title="View Pro Timeline Demos">Cool Timeline Pro Demos</a> | <a href="http://free.cooltimeline.com" title="View Free Timeline Demos">Cool Timeline Free Demo<a/></p>
 </blockquote>
+<p>You can show your events, appointments, concerts, stories, future & history happenings using <strong>Cool Timeline plugin</strong> on your site.</p>
 
 <h4>Full Short-Code of Cool Timeline</h4>
 <blockquote>
@@ -63,6 +61,12 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 <li>Stories category management</li>
 <li>Story single page</li>
 <li>Advanced style and design options</li>
+<li>Create Step by Step tutorial Timeline.</li>
+<li>Choose any historical date – You can also choose years before 0 (BC/AD Support)</li>
+<li>One click stories migration from free version to PRO version.</li>
+<li>Optimized timelines loading speed </li>
+<li>Use Custom Label Instead of Date/Years</li>
+<li>Social Timeline (Facebook Page Timeline)</li>
 </ul>
 </blockquote>
 
@@ -77,6 +81,7 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 <li>Life stories / achievements timeline</li>
 <li>Personal <strong>story timeline</strong></li>
 <li>Convert your Facebook page feed into <strong>Facebook timeline</strong></li>
+
 </ul>
 
 We have tried our best to create an awesome <strong>timeline plugin</strong> but still if you face any installation, coding or design error, you can <a href="mailto:contact@cooltimeline.com">contact us</a> anytime. Also remember to try our timeline pro version for extra cool features and design options.
@@ -84,8 +89,6 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 <blockquote>
 <p><a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-timeline-plugin/17046256?ref=CoolHappy" title="Buy Now">Buy Cool Timeline Pro</a> | <a href="http://www.cooltimeline.com/documentation/" title="View Plugin Documentation">Check Timeline Pro Documentation</a></p>
 </blockquote>
-
-<p><em>"In creation of <strong>Cool Timeline free version</strong>, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( timeline-express ), But we have removed this code after version 1.1.4"</em></p>
 
 == Installation ==
 <h4>There are 3 ways to install Cool Timeline inside your wordpress website.</h4>
@@ -156,14 +159,13 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 <p>Yes, You can contact us anytime at here - <strong>contact@cooltimeline.com</strong>. We will try to provide an answer with in 24 hours.</p>
 
 == Screenshots ==
-1. Cool timeline frontend view.
-2. Cool timeline story elements.
-3. Cool timeline story creation screen with instructions.
-4. Cool timeline general settings section.
-5. Cool timeline PRO features.
-6. Cool timeline PRO Single Sided.
-7. Cool timeline PRO Horizontal view.
-
+1. Cool timeline frontend view and story elements.
+2. Cool timeline story creation screen with instructions.
+3. Cool timeline general settings section.
+4. Cool timeline PRO features.
+5. Cool timeline PRO Single Sided.
+6. Cool timeline PRO Horizontal view.
+7. Create any type of timeline using Cool timeline PRO .
 == Changelog ==
 
 = Version 1.1.8 |12/1/2017=
