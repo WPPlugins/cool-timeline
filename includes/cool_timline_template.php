@@ -145,7 +145,8 @@ if (!class_exists('CoolTimeline_Template')) {
 			 $clt_icons="icons_no";
 			}
 			
-			
+			$ctl_format_html='';
+			$ctl_html_no_cont='';
 			$output='';
             $year_position = 2;
 			$ctl_animation='';
@@ -188,7 +189,7 @@ if (!class_exists('CoolTimeline_Template')) {
                             $cont_size_cls = 'full';
 							break;
 				
-                        case'small':
+                        case'Small':
                             $cont_size_cls = 'small';
 							break;
                         default;

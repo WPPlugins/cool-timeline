@@ -53,7 +53,7 @@ function ctl_metabox_add() {
                     'priority' => 'normal',
                     'callback_args' => ''
                 );
-
+                $type='';
                 // Allow child themes/plugins to filter these settings.
                 $settings = apply_filters('weothemes_metabox_settings', $settings, $type, $settings['id']);
                 add_meta_box($settings['id'], $settings['title'], $settings['callback'], $settings['page'], $settings['priority'], $settings['callback_args']);

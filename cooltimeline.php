@@ -1,9 +1,10 @@
 <?php
+
 /*
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description: Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.1.7
+  Version:1.1.8
   Author:narinder-singh,satinder-singh
   Author URI:http://www.cooltimeline.com
   License: GPL2
@@ -28,7 +29,7 @@
  */
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT')){
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.7');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.1.9');
 }
 
 define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -53,7 +54,7 @@ if (!class_exists('Cool_Timeline')) {
 
             //metaboxes for cooltimeline post type
             include_once COOL_TIMELINE_PLUGIN_DIR . 'includes/metaboxes.php';
-      			include COOL_TIMELINE_PLUGIN_DIR .'fa-icons/fa-icons-class.php';
+      	   	require COOL_TIMELINE_PLUGIN_DIR.'fa-icons/fa-icons-class.php';
       			new Ctl_Fa_Icons();
             // Include other PHP scripts
             add_action( 'init', array( $this, 'include_files' ) );
@@ -295,6 +296,13 @@ function load_ctdp_admin_style_script($hook) {
          */
         public static function activate() {
             // Do nothing
+
+          if (is_plugin_active( 'cool-timeline-pro/cooltimeline.php' ) ) 
+        {
+        deactivate_plugins( 'cool-timeline-pro/cooltimeline.php' );
+       }
+        update_option("cool-timelne-v",COOL_TIMELINE_VERSION_CURRENT);
+        update_option("cool-timelne-type","FREE");
         }
 
 		// END public static function activate
@@ -309,7 +317,7 @@ function load_ctdp_admin_style_script($hook) {
         } //end class
 
     }
-function get_current_post_type() {
+function get_cpt() {
     global $post, $typenow, $current_screen;
 
  

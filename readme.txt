@@ -1,10 +1,10 @@
 ﻿=== Cool Timeline ===
 Contributors: narinder-singh,satindersingh
-Tags: history, timeline, events, process, dates, story, time, cool timeline, vertical, milestone, stories
+Tags:cool timeline, dates, events, history, milestone, process, stories, story, time, timeline, vertical, program, appointments, about
 Donate link: http://www.cooltimeline.com
 Requires at least: 3.5
 Tested up to: 4.7.1
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,92 +12,148 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 
 
 == Description ==
-Cool Timeline is a responsive WordPress pure HTML & CSS <strong>Timeline Plugin</strong> that allows you to create beautiful vertical <strong>history timeline</strong>. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date. You can easily show timeline on any page of your website using shorcode - <strong>[cool-timeline]</strong>
+<p>Cool Timeline is a responsive <strong>WordPress</strong> pure HTML & CSS <strong>Timeline Plugin</strong> that allows you to create beautiful vertical <strong>history timeline</strong>. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date. You can easily show timeline on any page of your website using shortcode - <strong>[cool-timeline]</strong></p>
 
+<p>You can show your events, appointments, concerts, stories, future & history happenings using <strong>Cool Timeline plugin</strong> on your site.</p>
 
+<h4>Check Cool Timeline Demos</h4>
 <blockquote>
-Check <strong>Timeline</strong> PRO Demo:- <a href="http://www.cooltimeline.com">http://www.cooltimeline.com</a>
+<p><a href="http://www.cooltimeline.com/#cool-demos" title="View Pro Timeline Demos">Cool Timeline Pro Demos</a> | <a href="http://free.cooltimeline.com" title="View Free Timeline Demos">Cool Timeline Free Demo<a/></p>
 </blockquote>
 
+<h4>Full Short-Code of Cool Timeline</h4>
 <blockquote>
-Check <strong>Timeline</strong> Free Demo:- <a href="http://free.cooltimeline.com">http://free.cooltimeline.com</a>
-</blockquote>
+<p>[cool-timeline layout="default" animation="FadeInOut" date-format="F j" icons="YES" show-posts="10"]</p>
+<p><a href="https://wordpress.org/plugins/cool-timeline/faq/" title="Timeline Shortcode Explaination">Learn More About Short-Code</a> | <a href="https://wordpress.org/plugins/cool-timeline/installation/" title="Cool Timeline Installation">Check Timeline Installation Guide</a></p>
+</blockquote> 
 
-
-<h4>Cool Timeline Features</h4>
+<h4>Cool Timeline Plugin Features</h4>
+<p>You can create a cool history/events timeline inside your website with our advanced options - custom colors, fonts, icons, date-format and beautiful animation effects. Here are some cool features of our plugin:-</p>
 <ul>
-<li>Create histroy timeline</li>
-<li>Specify timeline title</li>
+<li>Create both-sided/one-sided timeline</li>
+<li>Show timeline images in pop-up or link to full story</li>
+<li>Choose cool icons along with <strong>stories</strong></li>
 <li>Specify story background custom colors</li>
 <li>Specify year circle custom color</li>
 <li>You can specify different colors for story posts title</li>
 <li>Show read more button for full story page</li>
+<li>Show stories in DESC/ASC order</li>
 <li>Easy to use shortcode to place the cool timeline wherever your heart desires ( [cool-timeline] )</li>
+<li>Translation ready and translated in 4 languages <strong>(German, French, Indonesian & Italian)</strong></li>
 <li>TinyMCE button to generate the shortcode</li>
 <li>Responsive and mobile ready timeline</li>
 </ul>
 
-
 <blockquote>
 <h4>Cool Timeline Pro Features</h4>
+<p>To make it more cool we have enhanced our plugin by adding many advanced design features in pro version - multiple design options, animation effects, horizontal timeline support, create multiple timelines, facebook timeline and more. Here you can check our pro features:-</p>
 <ul>
-<li>Create multiple timeline stories</li>
+<li>Use as Visual Composer addon</li>
+<li>Convert blog posts into <strong>blog timeline</strong></li>
+<li>Create beautiful horizontal content slider timeline</li>
+<li>Create <strong>social timeline</strong> using Facebook page</li>
+<li>Create <strong>horizontal timeline</strong></li>
+<li>Many beautiful animation effects</li>
+<li>Create <strong>multiple timeline</strong> stories based on story categories</li>
 <li>Historical dates - (starting from 1000)</li>
 <li>Multiple timeline skins (light, dark & multicolor)</li>
-<li>Create horizontal timeline</li>
-<li>Multiple Layouts (One side , both side).</li>
-<li>Add icons inside timeline</li>
-<li>Beautiful <strong>timeline</strong> scrolling navigation</li>
-<li>Add slider & video inside timeline</li>
+<li>Multiple timeline designs (Flat, Elegant, Classic)</li>
+<li>Beautiful timeline scrolling navigation</li>
+<li>Add slider & video inside timeline stories</li>
 <li>Stories category management</li>
 <li>Story single page</li>
-<li>Cool animation effects</li>
-<li>Show stories in ASC/DESC order</li>
-<li>Advanced style options</li>
+<li>Advanced style and design options</li>
 </ul>
 </blockquote>
 
-<h4>Cool Timeline plugin can be used to create</h4>
+<h4>Where can you use Cool Timeline plugin?</h4>
+<p>You can show history/future stories, events, appointments and many other cool things using our <strong>Cool Timeline</strong> plugin. Here are all areas where you can use this plugin:-</p>
 <ul>
-<li>Awesome Company Story Timeline</li>
-<li>Process Timeline</li>
-<li>Cool History Timeline</li>
-<li>Program History</li>
-<li>Your Company Storyline</li>
-<li>Events Timeline</li>
-<li>Life Stories/Timeline</li>
-<li>Life Achievements</li>
-<li>Personal Timeline</li>
+<li>Represent your company story</li>
+<li>Showcase tutorial/process steps in timeline format</li>
+<li>Create a <strong>program timeline</strong></li>
+<li>Timeline is best way to represent history</li>
+<li>Create events / appointments timeline</li>
+<li>Life stories / achievements timeline</li>
+<li>Personal <strong>story timeline</strong></li>
+<li>Convert your Facebook page feed into <strong>Facebook timeline</strong></li>
 </ul>
+
+We have tried our best to create an awesome <strong>timeline plugin</strong> but still if you face any installation, coding or design error, you can <a href="mailto:contact@cooltimeline.com">contact us</a> anytime. Also remember to try our timeline pro version for extra cool features and design options.
 
 <blockquote>
-Buy Cool Timeline Pro:- <a href="http://www.cooltimeline.com/product/cool-timeline-pro">http://www.cooltimeline.com/product/cool-timeline-pro</a>
+<p><a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-timeline-plugin/17046256?ref=CoolHappy" title="Buy Now">Buy Cool Timeline Pro</a> | <a href="http://www.cooltimeline.com/documentation/" title="View Plugin Documentation">Check Timeline Pro Documentation</a></p>
 </blockquote>
-<italic>
-"In creation of Cool Timeline free version, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( <a href="https://wordpress.org/plugins/timeline-express/">timeline-express</a> ), But we have removed this code after version 1.1.4"
-</italic>
+
+<p><em>"In creation of <strong>Cool Timeline free version</strong>, we are also thankful to Timeline Express plugin creators. Some of our short-code generator code was inspired by Timeline Express ( timeline-express ), But we have removed this code after version 1.1.4"</em></p>
+
 == Installation ==
+<h4>There are 3 ways to install Cool Timeline inside your wordpress website.</h4>
 
-There are 3 ways to install Cool Timeline inside your wordpress website.
+<ol>
+<li><strong>Automatically install our plugin via WordPress admin panel</strong>:- Open your WordPress website admin panel and go to Plugins > Click Add New & search '<strong>Cool Timeline</strong>' at here > Here you will find our plugin > Now click on install button > After this you will see a activate button > Just activate it to use Cool Timeline inside your website</li>
 
-1. Automatically install our plugin via Wordpress admin panel:- Just go to Plugins > Click Add New & search 'Cool Timeline' at here > Here you will find our plugin > Now click on install button > After this you will see a activate button > Just activate it to use Cool Timeline inside your website
+<li><strong>Install via Zip file</strong>:- In this method first you need to download our plugin from wordpress plugins directory. Go to https://wordpress.org/plugins/cool-timeline/ & <strong>Download Cool Timeline</strong>. After this inside your WP-admin panel, click on Plugins > Add New > Upload Button. Now choose the plugin zip file that you just downloaded from wordpress plugins directory & activate it.</li>
 
-2. Install via Zip file:- In this method first you need to download our plugin from wordpress plugins directory. Go to https://wordpress.org/plugins/cool-timeline/ & Download Cool Timeline. After this inside your WP-admin panel click on Plugins > Add New > Upload Button. Now choose the plugin zip file that you just downloaded from wordpress plugins directory & activate it.
+<li><strong>Install plugin via FTP</strong>:- In this method you also first need to download plugin zip file from wordpress plugins directory. After this open your FTP manager and Go to > wp-content/plugins folder. Here you need to upload extracted version of <strong>timeline plugin</strong>.(please remember don't upload zip file directly at here) After this you can activate plugin from wp-admin panel plugins page.</li>
+</ol>
 
-3. Install plugin via FTP:- In this method you also first need to download plugin zip file from wordpress plugins directory. After this open your FTP manager and Go to > wp-content/plugins folder. Here you need to upload extracted version of plugin.(please remember don't upload zip file directly at here) After this you can activate plugin from wp-admin panel plugins page.
+<h4>Create Timeline</h4>
+<ol>
+<li>After installation and plugin activation, you will find 2 extra tabs in Wp-admin panel sidebar - <strong>Timeline Stories</strong> and <strong>Cool Timeline</strong>.</li>
+<li>Under "<strong>Cool Timeline</strong>" tab, you can select different colors, fonts and other design options of timeline according to your website style.</li>
+<li>Under "<strong>Timeline Stories</strong>" tab, You can add all of your stories by selecting appropriate date and year.</li>
+<li>After adding all of your stories, Go to Pages > Add New, Here you can create a timeline by using our in-build short-code generator or simply place this short-code - [cool-timeline]</li>
+</ol>
 
+<h4>Final Words!</h4>
+<p>If you are facing any difficulty in <strong>Cool Timeline</strong> plugin installation then you can contact our support at here - contact@cooltimeline.com</p>
 == Frequently Asked Questions ==
+<h4>How to install Cool Timeline plugin & create timeline?</h4>
+<p>Please check - <a href="https://wordpress.org/plugins/cool-timeline/installation/">plugin installation guide</a> or <a href="http://www.cooltimeline.com/documentation/">Cool Timeline Pro documentation</a></p>
 
+<h4>Can I choose any historical date/year?</h4>
+<p>Year starts from 1970 in free version but in <a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-timeline-plugin/17046256?ref=CoolHappy">pro version</a> you can choose any historical year from 1000 to 2050 for creating a story inside Cool Timeline.</p>
 
-= Can I choose any historical date/year? =
-Year starts from 1970 in free version but in pro version you can choose any historical year from 1000 to 2050 for creating a story inside Cool Timeline.
+<h4>What is plugin short-code & how can we use it?</h4>
+<blockquote>
+<p>Here is full short-code of Cool Timeline plugin</p>
+<p><em>[cool-timeline layout="default" animation="FadeInOut" date-format="Y-m-d" icons="YES" show-posts="3"]</em><p>
+<ul>
+<li><strong>[cool-timeline]</strong> = It is our default short-code syntax.</li>
+<li><strong>layout</strong> = We have three layout options (default, one-side and simple). In simple timeline you can create a timeline without bigger year circle in between the stories.</li>
+<li><strong>animation</strong> = We have only 1 animation effect (FadeInOut) in Cool Timeline free version. You can purchase pro for more effects.</li>
+<li><strong>date-format</strong> = You can choose any date-format to show with the stories according to your language and requirements.</li>
+<li><strong>icons</strong> = You can show(YES/NO) cool icons along with timeline stories.</li>
+<li><strong>show-posts</strong> = If you have a large timeline with a lot of stories then you can use this option to show pagination option after a number of stories.</li>
+</ul>
+</blockquote>
 
-= Can I see online demo? =
+<h4>Can I see online demo?</h4>
+<p>Yes, Check free version demo at - <a href="http://free.cooltimeline.com">http://free.cooltimeline.com</a></p>
+<p>For Pro demo please check - <a href="http://www.cooltimeline.com/#cool-demos">http://www.cooltimeline.com/#cool-demos</a></p>
 
-Yes, Check free version demo at - http://free.cooltimeline.com
+<h4>Can I convert my blog posts into timeline?</h4>
+<p>No, This facility is only available in <strong>Timeline PRO</strong> version. You can only create a blog/content timeline using Cool Timeline Pro</p>
 
-For Pro demo please check - www.cooltimeline.com/#cool-demos
+<h4>Can I create multiple timelines based on different categories?</h4>
+<p> Timeline category option is only available in our Pro version so you need to purchase pro if you want to create category specific <strong>multiple timelines</strong>.</p>
 
+<h4>Can I choose custom colors and fonts?</h4>
+<p>Yes, You can choose 2 custom colors and any font-family from our font-list according to your website style. These colors will automatically apply on all of your <strong>timeline stories</strong> in an alternative way.</p>
+
+<h4>Can I hide bigger circular year circle?</h4>
+<p>Yes, You need to select "simple" layout while adding the short-code. In this shortcode you can <strong>create a timeline</strong> by hiding bigger year circle.</p>
+
+<h4>What is facebook timeline?</h4>
+<p>This is our PRO feature. You can show your Facebook page feed on your website in a timeline format by using Cool Timeline Pro plugin.</p>
+
+<h4>Is it possible to create both horizontal & vertical timeline?</h4>
+<p>You can only create <strong>vertical timeline</strong> in our free version. But We have cool design options to create both vertical and horizontal timeline in our Pro version.</p>
+
+<h4>Do you have any support email for extra questions?</h4>
+
+<p>Yes, You can contact us anytime at here - <strong>contact@cooltimeline.com</strong>. We will try to provide an answer with in 24 hours.</p>
 
 == Screenshots ==
 1. Cool timeline frontend view.
@@ -109,22 +165,29 @@ For Pro demo please check - www.cooltimeline.com/#cool-demos
 7. Cool timeline PRO Horizontal view.
 
 == Changelog ==
-<h4>Version 1.1.7 |12/1/2017</h4>
+
+= Version 1.1.8 |12/1/2017=
 <ul>
  	<li>Added:- Added brand new designs for default timeline</li>
  	<li>Added:- Translation ready and translated in 4 languages(German,French,Indonesian ,Italian)</li>
  	<li>Added:- Added one sided timeline</li>
-	<li>Added:-Show timeline images in pop-up or link to full story</li>
-	<li>Added:-Cool Animation effects</li>
+ 	<li>Added:-Show timeline images in pop-up or link to full story</li>
+ 	<li>Added:-Cool Animation effects</li>
  	<li>Added:-Simple timeline without year circle</li>
-	<li>Added:-You can easily set icons in your stories.</li>
-	<li>Added:-Pagination to limit the number of stories displayed for a large timeline</li>
+ 	<li>Added:-You can easily set icons in your stories.</li>
+ 	<li>Added:-Pagination to limit the number of stories displayed for a large timeline</li>
  	<li>Added:-Custom stories date format feature in shortcode generator</li>
  	<li>Imporved:-Improved over all CSS of timeline</li>
  	<li>Fixed:-Minor bug fixings</li>
  	<li>Improved:- Improved frontend script</li>
- 	<li>compatibility:- compatibility with Wordpress 4.7.1 and twenty seventeen theme</li>
+ 	<li>compatibility:- compatibility with WordPress 4.7.1 and twenty seventeen theme</li>
 </ul>
+
+= Version 1.1.7 |12/1/2017=
+<ul>
+<li>Fixed:-Fixed fatal errors.</li>
+</ul>
+
 = 1.1.6 =
 * Enhancement: IE imageproblem fixed
 * Fixed :Minor styling fixes.
@@ -193,3 +256,6 @@ Enhancement:Minor bug fixings
 * updated icons.
 = 1.0 =
 * Initial Release.
+== Upgrade Notice ==
+= 1.1.8 =
+A new look of cool timeline after changing a lot of css styles. Upgrade Now!

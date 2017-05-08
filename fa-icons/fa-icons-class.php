@@ -14,7 +14,7 @@
         $this->ctl_generate_icon_array();
         // Set screens
         $this->screens = array('cool_timeline');
-        $posttype = get_current_post_type();
+        $posttype = get_cpt();
         // These should only be loaded in the admin, and for users that can edit posts
         if (is_admin() && $posttype="cool_timeline") {
           if (is_admin()) {
