@@ -3,7 +3,7 @@
   Plugin Name:Cool Timeline 
   Plugin URI:http://www.cooltimeline.com
   Description:Cool Timeline is a responsive wordpress plugin that allows you to create beautiful verticle storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.3
+  Version:1.3.1
   Author:Cool Timeline Team
   Author URI:http://www.cooltimeline.com
   License:GPLv2 or later
@@ -28,7 +28,7 @@
  */
 /** Configuration * */
 if (!defined('COOL_TIMELINE_VERSION_CURRENT')){
-    define('COOL_TIMELINE_VERSION_CURRENT', '1.3');
+    define('COOL_TIMELINE_VERSION_CURRENT', '1.3.1');
 }
 // define constants for further use
 define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

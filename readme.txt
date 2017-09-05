@@ -4,7 +4,7 @@ Tags:cool timeline, dates, events, history, milestone, process, stories, story, 
 Donate link: http://www.cooltimeline.com
 Requires at least: 3.5
 Tested up to: 4.8.1
-Stable tag:1.3
+Stable tag:1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,10 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 6. Cool timeline PRO Horizontal view.
 7. Create any type of timeline using Cool timeline PRO .
 == Changelog ==
+= Version 1.3.1 |September 5 2017 =
+<ul>
+<li>Fixed:Fixed Minor Clean Timeline styling issues. </li>
+</ul>
 = Version 1.3 |September 4 2017 =
 <ul>
 <li>Added:- Added new skins options in shortcode generator.Now user can easily create simple and clean timeline without background colors.  </li>
