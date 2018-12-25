@@ -70,6 +70,7 @@
 									label: 'Story Icon',
 									'values':icons_options
 								},
+								
 								{
 									type: 'textbox',
 									name: 'number_of_posts',
@@ -88,7 +89,35 @@
 							}
 						});
 					}
-                }],
+                },
+                {
+                    text: 'Add Cool Horizontal Timeline',
+					onclick: function() {
+						editor.windowManager.open( {
+							title: 'Add Horizontal Timeline/Roadmap',
+							body: [
+								{
+									type: 'listbox',
+									name: 'date_format',
+									label: 'Timeline Date Formats',
+									'values':date_formats.formats
+								},
+								{
+									type: 'textbox',
+									name: 'number_of_posts',
+									label: 'Show Per Page',
+									value:4
+								},
+							
+							],
+							onsubmit: function( e ) {
+								editor.insertContent( '[cool-timeline layout="horizontal"  show-posts="' + e.data.number_of_posts + '"   date-format="' + e.data.date_format + '"]');
+							}
+						});
+					}
+                }
+
+                ],
 			});
 			
 			

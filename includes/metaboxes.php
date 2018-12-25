@@ -84,10 +84,10 @@
         $pro_add='';
         $pro_add .='<div><div>'.
         __('If you find our plugin and support helpful.<br>Please rate and review us,It helps us grow <br>and improve our services','cool-timeline').'.<br>
-        <a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline">'.__('WordPress.org','cool-timeline').'</a><br>
+        <a class="button button-primary" target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline">'.__('Submit Review ★★★★★','cool-timeline').'</a><br>
         <a target="_blank" href="https://wordpress.org/support/view/plugin-reviews/cool-timeline"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1504097450/stars5_gtc1rg.png"></a></div>';
 
-        $pro_add .='</div><hr><div><strong class="ctl_add_head">'.__('Upgrade to Pro version','cool-timeline').'</strong><a target="_blank" href="http://www.cooltimeline.com"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1503490189/website-images/cool-timeline-demos.png"></a> <a target="_blank" href="http://www.cooltimeline.com/downloads/buy-now-cool-timeline-pro"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1468242487/6-buy-cool-timeline_vabou4.png"></a></div>';
+        $pro_add .='</div><hr><div><strong class="ctl_add_head">'.__('Upgrade to Pro version','cool-timeline').'</strong><a target="_blank" href="https://www.cooltimeline.com/#cool-demos"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1503490189/website-images/cool-timeline-demos.png"></a> <a target="_blank" href="https://1.envato.market/c/1258464/275988/4415?u=https%3A%2F%2Fcodecanyon.net%2Fitem%2Fcool-timeline-pro-wordpress-timeline-plugin%2F17046256"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1468242487/6-buy-cool-timeline_vabou4.png"></a></div>';
         echo $pro_add ;
     }
 

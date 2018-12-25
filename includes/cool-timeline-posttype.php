@@ -11,7 +11,6 @@ if(!class_exists('CoolTimelinePosttype'))
     	{
     		// register hooks
             add_action( 'init', array($this,'cooltimeline_custom_post_type' ));
-
 			add_filter('manage_edit-cool_timeline_columns',array($this,'add_new_cool_timeline_columns'));
 		    add_action( 'manage_cool_timeline_posts_custom_column' , array($this,'ctl_custom_columns'), 10, 2 );
 	
@@ -53,6 +52,7 @@ if(!class_exists('CoolTimelinePosttype'))
                             'can_export'          => true,
                             'has_archive'         => true,
                             'exclude_from_search' => false,
+                         //   'show_in_rest' => true, 
                             'publicly_queryable'  => true,
                             'capability_type'     => 'page',
 						       'menu_icon'=>COOL_TIMELINE_PLUGIN_URL.'/images/timeline-icon-small.png',

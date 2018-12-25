@@ -1,10 +1,10 @@
 ﻿=== Cool Timeline ===
-Contributors: narinder-singh,satindersingh
-Tags:cool timeline, dates, events, history, milestone, process, stories, story, time, timeline, vertical, program, appointments, about
-Donate link: http://www.cooltimeline.com
+Contributors: narinder-singh,satindersingh,coolplugins
+Tags:timeline,history,events,horizontal timeline,roadmap
+Donate link: https://www.cooltimeline.com
 Requires at least: 3.5
-Tested up to: 4.8.1
-Stable tag:1.3.1
+Tested up to: 5.0
+Stable tag:1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 <ul>
 <li><strong>Compact Timeline</strong>:- Now our free users can also create a compact timeline, means a timeline without a lot of space between stories. <a href="http://free.cooltimeline.com/compact-timeline/" target="_blank">Check Demo Here >></a>
 </li>
-<li><strong>Clean Layout</strong>:- If you love clean and clear look without a lot of colors then you can showcase your story via our clean layout.<a href="http://free.cooltimeline.com/clean-timeline/" target="_blank">Check Demo Here >></a>
+<li><strong>Clean Layout</strong>:- If you love clean and clear look without a lot of colors then you can showcase your story via our clean layout.<a href="http://free.cooltimeline.com" target="_blank">Check Demo Here >></a>
 </li>
 <li><strong>Advanced Design & Optimized Code</strong>:- We have also made it developer friendly, you can easily customize timeline story default query.</li>
 </ul>
@@ -74,6 +74,7 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 <li>Optimized timelines loading speed </li>
 <li>Use Custom Label Instead of Date/Years</li>
 <li>Social Timeline (Facebook Page Timeline)</li>
+<li>Ajax Load More Stories Pagination</li>
 </ul>
 </blockquote>
 
@@ -94,7 +95,7 @@ Cool Timeline plugin creates responsive vertical history timeline automatically 
 We have tried our best to create an awesome <strong>timeline plugin</strong> but still if you face any installation, coding or design error, you can <a href="mailto:contact@cooltimeline.com">contact us</a> anytime. Also remember to try our timeline pro version for extra cool features and design options.
 
 <blockquote>
-<p><a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-timeline-plugin/17046256?ref=CoolHappy" title="Buy Now">Buy Cool Timeline Pro</a> | <a href="http://www.cooltimeline.com/documentation/" title="View Plugin Documentation">Check Timeline Pro Documentation</a></p>
+<p><a href="https://1.envato.market/c/1258464/275988/4415?u=https%3A%2F%2Fcodecanyon.net%2Fitem%2Fcool-timeline-pro-wordpress-timeline-plugin%2F17046256" title="Buy Now">Buy Cool Timeline Pro</a> | <a href="http://www.cooltimeline.com/documentation/" title="View Plugin Documentation">Check Timeline Pro Documentation</a></p>
 </blockquote>
 
 == Installation ==
@@ -123,7 +124,7 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 <p>Please check - <a href="https://wordpress.org/plugins/cool-timeline/installation/">plugin installation guide</a> or <a href="http://www.cooltimeline.com/documentation/">Cool Timeline Pro documentation</a></p>
 
 <h4>Can I choose any historical date/year?</h4>
-<p>Year starts from 1970 in free version but in <a href="https://codecanyon.net/item/cool-timeline-pro-wordpress-timeline-plugin/17046256?ref=CoolHappy">pro version</a> you can choose any historical year from 1000 to 2050 for creating a story inside Cool Timeline.</p>
+<p>Year starts from 1970 in free version but in <a href="https://1.envato.market/c/1258464/275988/4415?u=https%3A%2F%2Fcodecanyon.net%2Fitem%2Fcool-timeline-pro-wordpress-timeline-plugin%2F17046256">pro version</a> you can choose any historical year from 1000 to 2050 for creating a story inside Cool Timeline.</p>
 
 <h4>What is plugin short-code & how can we use it?</h4>
 <blockquote>
@@ -164,7 +165,40 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 <h4>Do you have any support email for extra questions?</h4>
 
 <p>Yes, You can contact us anytime at here - <strong>contact@cooltimeline.com</strong>. We will try to provide an answer with in 24 hours.</p>
+<h4>Can, I customize the plugin with Hooks?</h4>
+<p>Yes, You can easily customize the main elements of timeline stories using below mentioned hooks.</p>
+<pre>
+// customize Stories dates format
+add_filter('cool_timeline_story_date',array($this,'ctl_story_date_filter'));
+function ctl_story_date_filter($format){
+	// you can find complete list of date formats from :- http://php.net/manual/en/function.date.php
+	$format='Y';
+	return $format;
+}
 
+add_filter('cool_timeline_story_content',array($this,'ctl_story_content_filter'));
+function ctl_story_content_filter($content){
+	return $content;
+}
+// changes stories images size
+add_filter('cool_timeline_story_img_size',array($this,'ctl_story_image_size_filter'));
+function ctl_story_image_size_filter($img_size){
+	// thumbnail:- Thumbnail (150 x 150 hard cropped)
+	// medium :- Medium resolution (300 x 300 max height 300px)
+	//'medium_large' :-Medium Large (added in WP 4.4) resolution (768 x 0 infinite height)
+	//'large':- Large resolution (1024 x 1024 max height 1024px)
+	//'full':- Full resolution (original size uploaded)
+	// array(200,200):custom size
+	$img_size='thumbnail';
+	return $img_size;
+}
+// 
+add_filter('cool_timeline_read_more_text',array($this,'ctl_stories_readmore'));
+function ctl_stories_readmore($read_more_text){
+	$read_more_text="test";
+return $read_more_text;
+}
+</pre>
 == Screenshots ==
 1. Cool timeline frontend view and story elements.
 2. Cool timeline story creation screen with instructions.
@@ -174,9 +208,45 @@ We have tried our best to create an awesome <strong>timeline plugin</strong> but
 6. Cool timeline PRO Horizontal view.
 7. Create any type of timeline using Cool timeline PRO .
 == Changelog ==
+= Version 1.6 | December 24 2018 =
+<ul>
+<li>Added:- Integrated Timeline Shortcode Block for Gutenberg</li>
+<li>Fixed:- Fixed compatibility issues with Gutenberg. 
+<li>Improvments:- Minor Style improvements</li>
+</ul>
+= Version 1.5 | October 26 2018 =
+<ul>
+<li>Added:- Integrated brand new layout for Horizontal Timeline</li>
+<li>Added:- Integarted Horizontal Timeline next/previous navigation buttons. 
+<li>Added:- Added Story date format settings in horizontal timeline</li>
+<li>Added:- Create any date/time based RoadMap </li>
+<li>Added:-Integrated filters:-
+1).cool_timeline_story_date,
+2). cool_timeline_story_content,
+3).cool_timeline_story_img_size
+4).cool_timeline_read_more_text
+ </li>
+<li>Fixed: Compact timeline stories positioning bug</li>
+<li>Fixed: Compact timeline icon wrong position problem</li>
+<li>Fixed: In stories content HTML not working problem</li>
+<li>Fixed: In Safari stories Blur issue</li>
+<li>Improvements:Compact timeline JS</li>
+</ul>
+
+= Version 1.4 |April 17 2018 =
+<ul>
+<li>Added:- Integrated Horizontal Timeline layout,Using this layout you can easily create Roadmap and small Horizontal timeline.We have represented story full content in popup</li>
+<li>Added:-Introducted Elementor Page Builder support</li>
+<li>Improvements:Minor Code Improvements</li>
+</ul>
+= Version 1.3.2 |September 13 2017 =
+<ul>
+<li>Fixed:-Fixed animation effect compatibility issue with new version of google chrome(Version 61.0.3163.79)</li>
+<li>Improvements:-added timeline styles in header and scripts in footer</li>
+</ul>
 = Version 1.3.1 |September 5 2017 =
 <ul>
-<li>Fixed:Fixed Minor Clean Timeline styling issues. </li>
+<liFixed:Fixed Minor Clean Timeline styling issues.</li>
 </ul>
 = Version 1.3 |September 4 2017 =
 <ul>

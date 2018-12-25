@@ -1,4 +1,5 @@
 <?php
+
 function ctl_custom_style()
 {
             
@@ -13,7 +14,7 @@ function ctl_custom_style()
             $background_type =isset($ctl_options_arr['background']['enabled'])?$ctl_options_arr['background']['enabled']:'';
             $first_post_color=isset($ctl_options_arr['first_post'])?$ctl_options_arr['first_post']:"#29b246";
             $second_post_color=isset($ctl_options_arr['second_post'])?$ctl_options_arr['second_post']:"#ce792f";
-            $bg_color = $ctl_options_arr['background']['bg_color']?$ctl_options_arr['background']['bg_color']:'none';
+            $bg_color = isset($ctl_options_arr['background']['bg_color'])?$ctl_options_arr['background']['bg_color']:'none';
            
             $content_bg_color = isset($ctl_options_arr['content_bg_color'])?$ctl_options_arr['content_bg_color']:'#fff';
             $cont_border_color =isset( $ctl_options_arr['circle_border_color'])? $ctl_options_arr['circle_border_color']:'#38aab7';
@@ -30,21 +31,21 @@ function ctl_custom_style()
             $post_title_text_style = $ctl_options_arr['post_title_text_style'];
  
             
-            $main_title_f= $ctl_main_title_typo['face'] ? $ctl_main_title_typo['face'] : 'inherit';
-           $main_title_w= $ctl_main_title_typo['weight'] ? $ctl_main_title_typo['weight'] : 'inherit';
-           $main_title_s= $ctl_main_title_typo['size'] ? $ctl_main_title_typo['size'] : '22px';
+            $main_title_f=isset($ctl_main_title_typo['face']) ? $ctl_main_title_typo['face'] : 'inherit';
+           $main_title_w=isset($ctl_main_title_typo['weight']) ? $ctl_main_title_typo['weight'] : 'inherit';
+           $main_title_s=isset($ctl_main_title_typo['size']) ? $ctl_main_title_typo['size'] : '22px';
 
-            $events_body_f=$ctl_post_content_typo['face']?$ctl_post_content_typo['face']:'inherit';
-            $events_body_w=$ctl_post_content_typo['weight']?$ctl_post_content_typo['weight']:'inherit';
-            $events_body_s=$ctl_post_content_typo['size']?$ctl_post_content_typo['size']:'inherit';
+            $events_body_f=isset($ctl_post_content_typo['face'])?$ctl_post_content_typo['face']:'inherit';
+            $events_body_w=isset($ctl_post_content_typo['weight'])?$ctl_post_content_typo['weight']:'inherit';
+            $events_body_s=isset($ctl_post_content_typo['size'])?$ctl_post_content_typo['size']:'inherit';
 
-            $post_title_f=$ctl_post_title_typo['face']?$ctl_post_title_typo['face']:'inherit';
-            $post_title_w=$ctl_post_title_typo['weight']?$ctl_post_title_typo['weight']:'inherit';
-            $post_title_s=$ctl_post_title_typo['size']?$ctl_post_title_typo['size']:'inherit';
+            $post_title_f=isset($ctl_post_title_typo['face'])?$ctl_post_title_typo['face']:'inherit';
+            $post_title_w=isset($ctl_post_title_typo['weight'])?$ctl_post_title_typo['weight']:'inherit';
+            $post_title_s=isset($ctl_post_title_typo['size'])?$ctl_post_title_typo['size']:'inherit';
 
-            $post_content_f=$ctl_post_content_typo['face']?$ctl_post_content_typo['face']:'inherit';
-            $post_content_w=$ctl_post_content_typo['weight']?$ctl_post_content_typo['weight']:'inherit';
-            $post_content_s=$ctl_post_content_typo['size']?$ctl_post_content_typo['size']:'inherit';
+            $post_content_f=isset($ctl_post_content_typo['face'])?$ctl_post_content_typo['face']:'inherit';
+            $post_content_w=isset($ctl_post_content_typo['weight'])?$ctl_post_content_typo['weight']:'inherit';
+            $post_content_s=isset($ctl_post_content_typo['size'])?$ctl_post_content_typo['size']:'inherit';
             
             //line_type = $ctl_options_arr['line_type'];
             $line_color =isset($ctl_options_arr['line_color'])?$ctl_options_arr['line_color']:'#025149';
@@ -74,7 +75,16 @@ function ctl_custom_style()
     background-image: -webkit-linear-gradient(top,'.$line_color.' 0%, '.$line_color.' 8%, '.$line_color.' 92%, '.$line_color.' 100%);
     background-image: -moz-linear-gradient(top, '.$line_color.' 0%, '.$line_color.' 8%, '.$line_color.' 92%, '.$line_color.' 100%);
     background-image: -ms-linear-gradient(top, '.$line_color.' 0%, '.$line_color.' 8%, '.$line_color.' 92%, '.$line_color.' 100%);
-    }';
+    }
+	
+	.cool_timeline_horizontal ul.ctl_road_map_wrp:before	{
+		background: '.$line_color.' !important;
+    }
+    .ctl_road_map_wrp .clt_h_nav_btn i {
+       color: '.$line_color.';
+    }
+	
+	';
   
     $styles.=' .cool-timeline.white-timeline .timeline-year{
         -webkit-box-shadow: 0 0 0 4px white, inset 0 0 0 2px rgba(0, 0, 0, 0.05), 0 0 0 8px '.$line_color.';
@@ -113,13 +123,18 @@ if($post_title_f){
 }
 
 $styles.='
- .cool-timeline .timeline-post .timeline-content h2.content-title{
+ .cool-timeline .timeline-post .timeline-content h2.content-title,
+ .ctl-popup-content h2{
     font-size:'.$post_title_s.'!important;
     font-family:'.$post_title_f.'!important;
     font-weight:'.$post_title_w.'!important;
     text-transform:'.$post_title_text_style.';
+}
+.ctl-popup-content .story-posted-date {
+	font-family:'.$post_title_f.'!important;
 }';
-$styles.=' .cool-timeline .timeline-post .timeline-content .content-details{
+$styles.=' .cool-timeline .timeline-post .timeline-content .content-details,
+.ctl-popup-content{
     font-size:'.$post_content_s.'!important;
     font-family:'.$post_content_f.'!important;
     font-weight:'.$post_content_w.'!important;
@@ -137,7 +152,13 @@ if($first_post_color){
 
     .cool-timeline.white-timeline.one-sided .timeline-post.even .timeline-content .content-title:before {
         border-right-color:'.$first_post_color.';
-    }';
+    }
+
+    .ctl_road_map_wrp li.even .ctl-story-year:before {
+        border-color:'.$first_post_color.';
+        background:'.$first_post_color.';
+    }
+    ';
 
     $styles.='
     .cool-timeline.white-timeline  .timeline-post.even .icon-dot-full, .cool-timeline.one-sided.white-timeline .timeline-post.even .icon-dot-full{
@@ -147,7 +168,10 @@ if($first_post_color){
     .cool-timeline.white-timeline  .timeline-post.even .icon-color-white, .cool-timeline.one-sided.white-timeline .timeline-post.even .icon-color-white{
         background:'.$first_post_color.';
     } 
-    .cool-timeline.white-timeline  .timeline-post.even .timeline-meta .meta-details{
+    .cool-timeline.white-timeline  .timeline-post.even .timeline-meta .meta-details,
+	.ctl_road_map_wrp li.even .ctl-story-year,
+	.ctl_road_map_wrp li.even .ctl-story-title,
+	.ctl_road_map_wrp li.even .ctl-story-title a{
         color:'.$first_post_color.';
     }
     .cool-timeline.white-timeline  .timeline-post.even .timeline-content .content-title{
@@ -162,6 +186,11 @@ if($first_post_color){
     .clean-skin-tm .cool-timeline.white-timeline.compact  .timeline-post.ctl-left .timeline-content {
     border-right:3px solid '.$first_post_color.';
     border-radius:0;
+}
+.ctl_road_map_wrp li.even .ctl-story-year:after {
+	background: -moz-linear-gradient(top, '.$first_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
+    background: -webkit-linear-gradient(top, '.$first_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
+    background: linear-gradient(to bottom, '.$first_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
 }
 .cool-timeline.white-timeline.compact .timeline-post.ctl-left .icon-dot-full{
   background:'.$first_post_color.';
@@ -187,7 +216,12 @@ if($second_post_color){
     .cool-timeline.white-timeline.one-sided .timeline-post.odd .timeline-content .content-title:before {
         border-right-color:'.$second_post_color.';
         border-left-color: transparent;
-    }';
+    }
+    .ctl_road_map_wrp li.odd .ctl-story-year:before {
+        border-color:'.$second_post_color.';
+        background:'.$second_post_color.';
+    }
+    ';
 
     $styles.='
     .cool-timeline.white-timeline  .timeline-post.odd .icon-dot-full, .cool-timeline.one-sided.white-timeline .timeline-post .icon-dot-full{
@@ -199,7 +233,11 @@ if($second_post_color){
     }';
     $styles.='
 
-    .cool-timeline.white-timeline  .timeline-post.odd .timeline-meta .meta-details{
+    .cool-timeline.white-timeline  .timeline-post.odd .timeline-meta .meta-details,
+	.ctl_road_map_wrp li.odd .ctl-story-year,
+	.ctl_road_map_wrp li.odd .ctl-story-title,
+	.ctl_road_map_wrp li.odd .ctl-story-title a,
+	.ctl-popup-content h2{
         color:'.$second_post_color.';
     }';
     $styles.='
@@ -226,6 +264,12 @@ if($second_post_color){
     background:'.$second_post_color.';
 }
 
+.ctl_road_map_wrp li.odd .ctl-story-year:after {
+	background: -moz-linear-gradient(top, '.$second_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
+    background: -webkit-linear-gradient(top, '.$second_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
+    background: linear-gradient(to bottom, '.$second_post_color.' 0%, rgba(229, 229, 229, 0) 100%);
+}
+
 .cool-timeline.white-timeline.compact .timeline-post.ctl-right .icon-dot-full{
   background:'.$second_post_color.';
 } ';
@@ -247,7 +291,17 @@ $styles.='
    font-size:'.$post_title_s.'!important;
     font-family:'.$post_title_f.'!important;
     font-weight:'.$post_title_w.'!important;
-}';
+}
+.ctl_road_map_wrp li .ctl-story-title {
+	font-size:calc('.$post_title_s.' - 3px)!important;
+    font-family:'.$post_title_f.'!important;
+    font-weight:'.$post_title_w.'!important;
+}
+.ctl-story-year .rm_year {
+	font-family:'.$post_title_f.'!important;
+}
+
+';
 
 $styles.='
 @media (max-width: 860px) {
@@ -255,20 +309,31 @@ $styles.='
     border-right-color:'.$second_post_color.';
     border-left-color: transparent;
 }
-.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.even .timeline-content .content-title,.cool-timeline.white-timeline.compact .timeline-post.ctl-left.even .icon-color-white, .cool-timeline.white-timeline.compact .timeline-post.ctl-left.even .icon-dot-full{
+.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.even .timeline-content .content-title,
+.cool-timeline.white-timeline.compact .timeline-post.ctl-left.even .icon-color-white,
+.cool-timeline.white-timeline.compact .timeline-post.ctl-left.even .icon-dot-full{
     background:'.$first_post_color.';
 }
-.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.odd .timeline-content .content-title,.cool-timeline.white-timeline.compact .timeline-post.ctl-left.odd .icon-color-white, .cool-timeline.white-timeline.compact .timeline-post.ctl-left.odd .icon-dot-full{
+.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.odd .timeline-content .content-title,
+.cool-timeline.white-timeline.compact .timeline-post.ctl-left.odd .icon-color-white,
+.cool-timeline.white-timeline.compact .timeline-post.ctl-left.odd .icon-dot-full{
     background:'.$second_post_color.';
+}
+.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.even .timeline-content .content-title:after {
+    border-right-color:'.$first_post_color.';
+}
+.cool-timeline.white-timeline.compact  .timeline-post.ctl-left.odd .timeline-content .content-title:after {
+    border-right-color:'.$second_post_color.';
 }
 .ultimate-style .timeline-post.timeline-mansory.ctl-left .timeline-content .content-title:after {
 border-left-color:transparent;}
 
 }';
 
-$styles.='   /*-----Custom CSS-------*/';
-$styles.=$custom_styles;
- wp_add_inline_style( 'ctl_styles',clt_minify_css($styles) );
+    $styles.='   /*-----Custom CSS-------*/';
+    $styles.=$custom_styles;
+    wp_add_inline_style( 'ctl-styles',clt_minify_css($styles) );
+
  }
 
     function clt_minify_css($css){
