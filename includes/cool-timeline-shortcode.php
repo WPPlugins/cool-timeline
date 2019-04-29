@@ -25,9 +25,11 @@ if (!class_exists('CoolTimelineShortcode')) {
 		   // add more link to excerpt
 		   function ctl_f_custom_excerpt_length($more) {
 			  global $post;
-			   $ctl_options_arr = get_option('cool_timeline_options');
+			   $ctl_options_arr =get_option('cool_timeline_options');
+			   $ctl_display_readmore = isset($ctl_options_arr['display_readmore'])?$ctl_options_arr['display_readmore']:'yes';
+
 				if ($post->post_type == 'cool_timeline' && !is_single() ){
-					 if( $ctl_options_arr['display_readmore']=='yes'){
+					 if($ctl_display_readmore=='yes'){
 							$read_more_txt = apply_filters('cool_timeline_read_more_text',__('Read More', 'cool-timeline'));
 							 return '..<a class="read_more ctl_read_more" href="'. get_permalink($post->ID) . '">'.$read_more_txt .'</a>';
 					   }  
@@ -95,7 +97,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 			$ctl_posts_orders = $ctl_options_arr['posts_orders']?$ctl_options_arr['posts_orders']:"DESC";
 			$disable_months =isset($ctl_options_arr['disable_months'])?$ctl_options_arr['disable_months']:"no";
 			$title_alignment = $ctl_options_arr['title_alignment']?$ctl_options_arr['title_alignment']:"center";
-		 $display_readmore= isset($ctl_options_arr['display_readmore'])?$ctl_options_arr['display_readmore']:"no";
+		 $display_readmore= isset($ctl_options_arr['display_readmore'])?$ctl_options_arr['display_readmore']:"yes";
 
             $ctl_post_per_page=$ctl_post_per_page ? $ctl_post_per_page : 10;
             $ctl_title_text = $ctl_title_text ? $ctl_title_text : 'Timeline';
