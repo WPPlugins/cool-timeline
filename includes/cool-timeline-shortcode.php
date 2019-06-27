@@ -71,6 +71,8 @@ if (!class_exists('CoolTimelineShortcode')) {
 			$attribute = shortcode_atts(array(
                'post_per_page' => 10,
 				'layout'=>'',
+				'order'=>'',
+				'story-content'=>'',
 				'animation'=>'',
 				'date-format'=>'',
 				'icons'=>'',
@@ -83,39 +85,50 @@ if (!class_exists('CoolTimelineShortcode')) {
 			// loading timeline assets on shortcode specific page
 			$this->ctl_load_assets($layout);
 
-		
-		 $ctl_title_text =isset($ctl_options_arr['title_text'])?$ctl_options_arr['title_text']:'';
-         $ctl_title_tag = $ctl_options_arr['title_tag'];
+			// get all settings
+			 $ctl_title_text =isset($ctl_options_arr['title_text'])?$ctl_options_arr['title_text']:'';
+        	 $ctl_title_tag = $ctl_options_arr['title_tag'];
 
 		 if(isset($ctl_options_arr['user_avatar']['id'])){
-				$user_avatar =wp_get_attachment_image_src($ctl_options_arr['user_avatar']['id'],'ctl_avatar');
+				$user_avatar =wp_get_attachment_image_src($ctl_options_arr['user_avatar']['id'],'medium');
 				}
-		   $ctl_post_per_page = $ctl_options_arr['post_per_page'];
-			$story_desc_type = $ctl_options_arr['desc_type'];
+		    $ctl_post_per_page = $ctl_options_arr['post_per_page'];
 			$ctl_no_posts= isset($ctl_options_arr['no_posts'])?$ctl_options_arr['no_posts']:"No timeline post found";
 			$ctl_content_length =  isset($ctl_options_arr['content_length'])?$ctl_options_arr['content_length']:100;
-			$ctl_posts_orders = $ctl_options_arr['posts_orders']?$ctl_options_arr['posts_orders']:"DESC";
+		
 			$disable_months =isset($ctl_options_arr['disable_months'])?$ctl_options_arr['disable_months']:"no";
 			$title_alignment = $ctl_options_arr['title_alignment']?$ctl_options_arr['title_alignment']:"center";
-		 $display_readmore= isset($ctl_options_arr['display_readmore'])?$ctl_options_arr['display_readmore']:"yes";
-
+		    $display_readmore= isset($ctl_options_arr['display_readmore'])?$ctl_options_arr['display_readmore']:"yes";
             $ctl_post_per_page=$ctl_post_per_page ? $ctl_post_per_page : 10;
             $ctl_title_text = $ctl_title_text ? $ctl_title_text : 'Timeline';
             $ctl_title_tag = $ctl_title_tag ? $ctl_title_tag : 'H2';
-         
+			$ctl_posts_orders='';
+			$story_desc_type='';
+			if(isset($attribute['order'])&& !empty($attribute['order'])){
+				$ctl_posts_orders =$attribute['order'];
+			}else{
+				$ctl_posts_orders = isset($ctl_options_arr['posts_orders'])?$ctl_options_arr['posts_orders']:"DESC";
+			}
+			if(isset($attribute['story-content'])&& !empty($attribute['story-content'])){
+				$story_desc_type =$attribute['story-content'];
+			}else{
+				$story_desc_type = isset($ctl_options_arr['desc_type'])?$ctl_options_arr['desc_type']:"short";
+			}
+		
+			// create dynamic classes
 			$wrp_cls = 'white-timeline';
 			$post_skin_cls = 'light-grey-post';
 			$wrapper_cls = 'white-timeline-wrapper';$output='';$ctl_html='';$ctl_avtar_html='';
-			
+			// set default var for later use
 			$display_year = '';	$wrp_cls='';$ctl_format_html='';$ctl_html_no_cont='';$ctl_animation='';$st_cls=''; $post_content="";
 			 $horizontal_html="";
+			 // custom date format
 			$format =__('d/M/Y','cool-timeline');
 		    $year_position = 2;
 			$i = 0;
 
 			/* checking timeline layout and creating classes */
 
-		
 			if ($attribute['layout'] == "one-side") {
 		    $layout_cls = 'one-sided';
 		    $layout_wrp = 'one-sided-wrapper';
@@ -127,6 +140,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 			    $layout_wrp = 'both-sided-wrapper';
 			}
 	
+		// create classes according to the active layout
 		if($attribute['layout']){
 			$wrp_cls=$attribute['layout'];
 			}else{
@@ -149,17 +163,23 @@ if (!class_exists('CoolTimelineShortcode')) {
 				$st_cls='default-layout';
 			}
       // date format for timeline stories
-            $p_format=$this->ctl_date_formats($attribute['date-format'],$ctl_options_arr);     
+        $date_format=$this->ctl_date_formats($attribute['date-format'],$ctl_options_arr);     
 		
 		// timeline stories custom loop
 			$args = array(
 		   'post_type' => 'cool_timeline', 
 		   'posts_per_page' => $ctl_post_per_page,
-		   'post_status' => array( 'publish', 'future' ),
-		   'orderby' => 'date',
+		   'post_status' => array( 'publish', 'future','Scheduled'),
+		   'orderby' => 'ctl_story_timestamp',
 		   'order' =>$ctl_posts_orders
 		   );
-		   
+		   $args['meta_query']= array(
+			array(
+				'key'=> 'ctl_story_timestamp',
+				'compare' => 'EXISTS',
+				'type'    => 'NUMERIC'
+			  ));
+
 		   	// paged for pagination 
 			$args['paged']= (get_query_var('paged')) ? get_query_var('paged') : 1;
 			$paged=$args['paged'];
@@ -173,6 +193,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 				$args['posts_per_page'] = $ctl_post_per_page;
 			}
 
+			// start Main query
 			$ctl_loop = new WP_Query(apply_filters( 'ctl_stories_query',$args));
 			$total_stories= $ctl_loop->found_posts;
             if ($ctl_loop->have_posts()){		
@@ -183,7 +204,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 				  $container_cls=isset($img_cont_size)?$img_cont_size:"Full";	
 				  $container_cls=strtolower($container_cls);
 				// grabing stories posted date for later use
-				 $posted_date=get_the_date(__(apply_filters( 'cool_timeline_story_date',$p_format),'cool-timeline'));
+				$posted_date=ctlfree_get_story_date($p_id,$date_format);
 				// grabing stories content according to the  dynamic settings 
 				 if($story_desc_type=='full'){
 					$post_content =apply_filters( 'the_content', get_the_content() );
@@ -198,8 +219,12 @@ if (!class_exists('CoolTimelineShortcode')) {
 					$even_odd = "odd";
 					}
 				// Generating Stories Hightlighted Year only for default and one sided timeline layouts
-                $post_date = explode('/', get_the_date($format));
+				$s_date_only=ctlfree_get_story_date($p_id,$format);
+				$post_date = explode('/', $s_date_only);
+
+				// add story Year circle only in defaut and one sided vertical layout
         if(in_array($layout,array("simple","compact"),TRUE)!=true){
+				if(isset($post_date[$year_position])){
                     $post_year = $post_date[$year_position];
                     if ($post_year != $display_year) {
                      $display_year = $post_year;
@@ -212,7 +237,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 						</div>';
 						}
 				}
-			
+			}	
 				// timeline stories all classes
 				$compt_cls=$layout=="compact"?"timeline-mansory":'';
 				$p_cls=array();
@@ -223,7 +248,8 @@ if (!class_exists('CoolTimelineShortcode')) {
 		        $p_cls[]=$layout=="compact"?"timeline-mansory":'';
 		        $p_cls[]= esc_attr($skin).'-skin';
 		        $p_cls=apply_filters('ctl_story_clasess',$p_cls);
-		        		
+					
+				// generate timeline story content html
 				$ctl_html .='<!-- .timeline-post-start-->';
 				$ctl_html .='<div class="'.implode(" ",$p_cls).'"  id="story-'.esc_attr($p_id).'">';
 				if($layout!="compact"){
@@ -243,6 +269,7 @@ if (!class_exists('CoolTimelineShortcode')) {
 		           $icon = '<i class="fa fa-clock-o" aria-hidden="true"></i>';
 		         }
 		 
+				 // if icon settings is enable from shortcode
   			if (isset($attribute['icons']) && $attribute['icons'] == "YES") {
 			$ctl_html .='<div class="timeline-icon icon-larger iconbg-turqoise icon-color-white">
                     	<div class="icon-placeholder">'.$icon.'</div>
@@ -297,7 +324,7 @@ $horizontal_html.='<li class="year-'.$post_year.' '.$even_odd.' '.$year_cls.'">'
 			
 		$horizontal_html.='<div id="ctl-story-'.$p_id.'" class="ctl_hide"><div class="ctl-popup-content">
 			<h2>'.get_the_title().'</h2>';
-			$story_posted_date=get_the_date(__(apply_filters( 'cool_timeline_story_date','F j, Y'),'cool-timeline'));
+			$story_posted_date=ctlfree_get_story_date($p_id,__(apply_filters( 'cool_timeline_story_date','F j, Y'),'cool-timeline'));
 			$horizontal_html.='<div class="story-posted-date">'.$story_posted_date.'</div>';
 		
 			if ( has_post_thumbnail($p_id) ) {
@@ -439,8 +466,6 @@ if($layout!="horizontal"){
 		/*
 		* Registered All assets 
 		*/
-		
-     
         function ctl_load_scripts_styles() {
 			/*
 			 * google fonts
@@ -477,22 +502,24 @@ if($layout!="horizontal"){
 	       		  }
               }
            
-          }
+		  }
+		  	// includes google fonts
             wp_register_style("ctl-default-fonts", "https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800", false, null, 'all');
 	
 			wp_register_style('ctl-styles', COOL_TIMELINE_PLUGIN_URL . 'css/ctl_styles.min.css',null, null,'all' );	
 			wp_register_style('ctl-animate', COOL_TIMELINE_PLUGIN_URL . 'css/animate.min.css', null, null, 'all');
-			wp_register_style('clt-font-awesome', COOL_TIMELINE_PLUGIN_URL . 'fa-icons/css/font-awesome/css/font-awesome.min.css', null, null, 'all');
+		
 			wp_register_script('ctl-viewportchecker', COOL_TIMELINE_PLUGIN_URL . 'js/jquery.viewportchecker.js', array('jquery'), null, true);   
-		    wp_register_style('ctl-prettyPhoto', COOL_TIMELINE_PLUGIN_URL . 'css/prettyPhoto.css', null, null, 'all');
+		  	// register popup assets
+			wp_register_style('ctl-prettyPhoto', COOL_TIMELINE_PLUGIN_URL . 'css/prettyPhoto.css', null, null, 'all');
 			wp_register_script('ctl-prettyPhoto', COOL_TIMELINE_PLUGIN_URL . 'js/jquery.prettyPhoto.js', array('jquery'), null, true);  
-			
+			// includes slick slider for horizontal timeline
 			wp_register_script('ctl-slick-js','https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js', array('jquery'), null, true);
 			wp_register_style("ctl-slick-css", "https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css");
 			
 			wp_register_script('ctl-scripts', COOL_TIMELINE_PLUGIN_URL . 'js/ctl_scripts.min.js', array('jquery'), null, false);
 			wp_register_script('ctl-horizontal-tm-js', COOL_TIMELINE_PLUGIN_URL . 'js/ctl_hori_scripts.min.js', array('jquery'), null, false);
-			
+			// load settings for compacy layout
 			wp_register_script('ctl-masonry', COOL_TIMELINE_PLUGIN_URL . 'js/masonry.pkgd.min.js', array('jquery'), false, false);
 			wp_register_script('ctl-compact-js', COOL_TIMELINE_PLUGIN_URL . 'js/ctl_compact_scripts.min.js', array('jquery','ctl-masonry'), false, false);
 	
@@ -500,7 +527,7 @@ if($layout!="horizontal"){
 		// loading js and css according to the layout type in shortcode	 
 		function ctl_load_assets($layout){
 			// all common assets
-			wp_enqueue_style('clt-font-awesome');
+		
 			wp_enqueue_style('ctl-default-fonts');
 			wp_enqueue_style('ctl-gfonts');
 			wp_enqueue_style('ctl-prettyPhoto');
@@ -523,6 +550,9 @@ if($layout!="horizontal"){
 				wp_enqueue_script('ctl-slick-js');
 				wp_enqueue_script('ctl-horizontal-tm-js');
 			}	
+			// include fontawesome 5 version
+			wp_enqueue_style('ctl-font-awesome',CT_FA_URL.'css/font-awesome/css/all.min.css');
+			wp_enqueue_style('ctl-font-shims','https://use.fontawesome.com/releases/v5.7.2/css/v4-shims.css'); 
 		
 		}	 
 	

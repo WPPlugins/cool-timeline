@@ -59,6 +59,14 @@ add_action( 'plugins_loaded', function () {
 						'type' => 'string',
 						'default' =>'NO',
 					),
+					'order'=> array(
+						'type' => 'string',
+						'default' =>'',
+					),
+					'storycontent'=> array(
+						'type' => 'string',
+						'default' =>'short',
+					)
 				),
 			)
 		);
@@ -72,9 +80,9 @@ function ctl_block_callback( $attr ) {
 	extract( $attr );
 	if ( isset( $layout ) ) {
 		$shortcode_string = '[cool-timeline layout="%s" skin="%s"
-		show-posts="%s" date-format="%s" icons="%s" animation="%s"]';
+		show-posts="%s" date-format="%s" icons="%s" animation="%s" order="%s" story-content="%s"]';
 		 $shortcode= sprintf( $shortcode_string, $layout, $skin, 
-		$postperpage,$dateformat,$icons,$animation);
+		$postperpage,$dateformat,$icons,$animation,$order,$storycontent);
 		return $shortcode;
 	}
 }

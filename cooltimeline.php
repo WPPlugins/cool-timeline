@@ -1,9 +1,10 @@
 <?php
 /*
   Plugin Name:Cool Timeline 
-  Plugin URI:https://www.cooltimeline.com
+  Plugin URI:https://cooltimeline.com
   Description:Cool Timeline is a responsive WordPress timeline plugin that allows you to create beautiful vertical storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.6.3
+  Version:1.7
+  Requires PHP: 5.6
   Author:Cool Plugins
   Author URI:https://coolplugins.net/our-cool-plugins-list/
   License:GPLv2 or later
@@ -14,13 +15,13 @@
 
 /** Configuration * */
 if (!defined('COOL_TIMELINE_CURRENT_VERSION')){
-    define('COOL_TIMELINE_CURRENT_VERSION', '1.6.3');
+    define('COOL_TIMELINE_CURRENT_VERSION', '1.7');
 }
 // define constants for further use
 define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
     define('COOL_TIMELINE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
- 	define( 'FA_DIR', COOL_TIMELINE_PLUGIN_DIR.'/fa-icons/' );
-	define( 'FA_URL', COOL_TIMELINE_PLUGIN_URL.'/fa-icons/'  );
+ 	define( 'CT_FA_DIR', COOL_TIMELINE_PLUGIN_DIR.'/fa-icons/' );
+	define( 'CT_FA_URL', COOL_TIMELINE_PLUGIN_URL.'/fa-icons/'  );
 
 //if (!class_exists('CoolTimeline')) {
 
@@ -30,14 +31,13 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
          * Construct the plugin object
          */
         public function __construct() {
-          
+       
             $this->plugin_path = COOL_TIMELINE_PLUGIN_DIR;
           /*
             Including required files
           */
           add_action('plugins_loaded', array($this, 'clt_include_files'));
-        // $this->clt_include_files();
-
+      
         //gutenberg block integartion
         require COOL_TIMELINE_PLUGIN_DIR . 'includes/gutenberg-block/ctl-block.php';
 
@@ -46,24 +46,21 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
             $plugin = plugin_basename(__FILE__);
             // plugin settings links hook
             add_filter("plugin_action_links_$plugin", array($this, 'plugin_settings_link'));
-
             // integrated shortcode generator on text editor
           	add_action( 'after_setup_theme', array($this , 'ctl_add_tinymce' ) );
-            // loading date picker assets
-            add_action( 'admin_enqueue_scripts',array($this , 'load_ctdp_admin_style_script'));
+           // save extra story meta for timeline sorting
+            add_action( 'save_post',array($this,'ctl_save_story_meta'), 10, 3 );
            
-           // admin notificaiton for review
-            add_action( 'admin_notices',array($this,'cool_admin_messages'));
-            add_action( 'wp_ajax_hideRating',array($this,'cool_HideRating' ));
-            }
-            
+            add_action( 'add_meta_boxes_cool_timeline',array($this,'ctl_buy_pro_metabox'));
+          }
+
             //loading plugin translation files
             add_action('plugins_loaded', array($this, 'clt_load_plugin_textdomain'));
 		        //Fixed bridge theme confliction using this action hook
             add_action( 'wp_print_scripts', array($this,'ctl_deregister_javascript'), 100 );
-          
-            add_image_size( 'ctl_avatar', 250, 250,true );
-         }
+        
+            add_action( 'init', array($this,'ctlfree_migrate_stories' ) );
+          }
 		
         /*
           Including required files
@@ -92,8 +89,12 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
             */
             if(is_admin()){
             //metaboxes for cooltimeline post type
-            include_once COOL_TIMELINE_PLUGIN_DIR . 'includes/metaboxes.php';
+          //  include_once COOL_TIMELINE_PLUGIN_DIR . 'includes/metaboxes.php';
             
+            // including timeline stories meta boxes class 
+            require_once COOL_TIMELINE_PLUGIN_DIR . "meta-box-class/my-meta-box-class.php";
+            require COOL_TIMELINE_PLUGIN_DIR .'/includes/ctl-meta-fields.php';
+            clt_meta_boxes();
             /*
              Plugin Settings panel 
             */
@@ -106,8 +107,33 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
             // icon picker for post type
             require COOL_TIMELINE_PLUGIN_DIR.'fa-icons/fa-icons-class.php';
             new Ctl_Fa_Icons();
+            
+            //feedback notice in  admin side 
+             require COOL_TIMELINE_PLUGIN_DIR .'/includes/cool-tm-feedback-notice.php';
+             new CoolTMFeedbackNotice();
+
             }
       }
+      
+    /**
+     * Save post metadata when a story is saved.
+     *
+     * @param int $post_id The post ID.
+     * @param post $post The post object.
+     * @param bool $update Whether this is an existing post being updated or not.
+     */
+    function ctl_save_story_meta( $post_id, $post, $update ) {
+      $post_type = get_post_type($post_id);
+      // If this isn't a 'cool_timeline' post, don't update it.
+      if ( "cool_timeline" != $post_type ) return;
+      // - Update the post's metadata.
+      if ( isset($_POST['ctl_story_date'] ) ) {
+          $story_timestamp= ctlfree_generate_custom_timestamp($_POST['ctl_story_date']);
+          update_post_meta($post_id,'ctl_story_timestamp',$story_timestamp );
+        
+          }
+    }
+
       // loading language files
        function clt_load_plugin_textdomain() {
               $rs = load_plugin_textdomain('cool-timeline', FALSE, basename(dirname(__FILE__)) . '/languages/');
@@ -119,26 +145,7 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
             array_unshift($links, $settings_link);
             return $links;
         }
-        
-        // loading date time picker for timeline stories
-      function load_ctdp_admin_style_script($hook) {
-   
-			if( 'post.php' != $hook && 'post-new.php' != $hook)
-				return;
-
-      if(get_cpt()=="cool_timeline"){
-
-    			if( apply_filters( 'add_ctdp_timepicker_js', true ) ){
-    				wp_enqueue_script( 'timepicker-js', COOL_TIMELINE_PLUGIN_URL . 'js/jquery-ui-timepicker-addon.js', array( 'jquery-ui-datepicker' ) );
-    			}
-    			if( apply_filters( 'add_ctdp_js', true ) ){
-    				wp_enqueue_script( 'ctdp-js', COOL_TIMELINE_PLUGIN_URL . 'js/ctdp.js', array( 'timepicker-js' ) );
-    			}
-    			if( apply_filters( 'add_ctdp_css', true ) ){
-    				wp_enqueue_style( 'ctdp-css', COOL_TIMELINE_PLUGIN_URL . 'css/ctdp.css' );
-    			}
-      }
-		}
+ 
        /*
         * Fixed Bridge theme confliction
         */
@@ -172,7 +179,6 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
          if ( ! current_user_can('edit_posts') && ! current_user_can('edit_pages') ) {
               return;
         }
-    
         if(get_cpt()=="cool_timeline"){
           return ;
         }
@@ -185,8 +191,8 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
         //loading tinymce plugin  js
 			public function ctl_add_tinymce_plugin( $plugin_array ) {
-            $plugin_array['cool_timeline'] =COOL_TIMELINE_PLUGIN_URL.'/includes/js/tinymce-custom-btn.js';
-			     return $plugin_array;
+            $plugin_array['cool_timeline'] =COOL_TIMELINE_PLUGIN_URL.'js/admin-js/tinymce-custom-btn.js';
+			       return $plugin_array;
 			}
       //added shortcode button in array
 		function ctl_add_tinymce_button( $buttons ) {
@@ -194,7 +200,6 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 			return $buttons;
 			}
           
-            
        	/**
          * Activating plugin and adding some info
          */
@@ -206,7 +211,18 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
               update_option("ctl_flush_rewrite_rules_flag",true);
         }
 
-		// END public static function activate
+	  // run migration from old version since version 1.7
+    function ctlfree_migrate_stories(){
+      if(get_option('ctl-upgraded')!==false){
+          return;
+      }
+      $ctl_version = get_option('cool-timelne-v');
+      $ctl_type = get_option('cool-timelne-type');
+      if(version_compare( $ctl_version,'1.7', '<' )){
+         ctl_run_migration();   
+      }
+      update_option('ctl-upgraded','yes');
+  }
 
         /**
          * Deactivate the plugin
@@ -214,80 +230,63 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
         public static function deactivate() {
             // Do nothing
         } 
-      
-      // Admin notificaiton for review  
-   public function cool_admin_messages() {
+
+     /**
+     * Add meta box
+     *
+     * @param post $post The post object
+     */
+    function ctl_buy_pro_metabox( $post ){
+      add_meta_box(
+              'ctl-pro-banner',
+              __( 'Please Give Us Your Feedback','cool-timeline'),
+              array($this,'ctl_buypro_section'),
+              'cool_timeline',
+              'side',
+              'low'
+          );
+   }
+   // buy pro meta section in cool timeline post type
+  function ctl_buypro_section($post, $callback){
+      $pro_add='';
+      $pro_add .='<div><div>'.
+      __('If you find our plugin and support helpful.<br>Please rate and review us,It helps us grow <br>and improve our services','cool-timeline').'.<br>
+      <a target="_blank" href="https://wordpress.org/support/plugin/cool-timeline/reviews/#new-post"><img src="https://res.cloudinary.com/cooltimeline/image/upload/v1504097450/stars5_gtc1rg.png"></a><br>
+      <a class="button button-primary" target="_blank" href="https://wordpress.org/support/plugin/cool-timeline/reviews/#new-post">'.__('Submit Review ★★★★★','cool-timeline').'</a>
+      </div>';
+      $pro_add .='</div><hr><div><strong class="ctl_add_head">'.__('Upgrade to Pro version','cool-timeline').'</strong>
+      <a target="_blank" href="https://cooltimeline.com/demo/">
+      <img src="https://res.cloudinary.com/cooltimeline/image/upload/v1503490189/website-images/cool-timeline-demos.png"></a> 
+      <a target="_blank" href="https://1.envato.market/7QLxy">
+      <img src="https://res.cloudinary.com/cooltimeline/image/upload/v1468242487/6-buy-cool-timeline_vabou4.png"></a></div>';
+     $pro_add.=' <h2 class="ctl_add_head">Cool Timeline PRO features</h2>
+     <ul style="list-style:disc;margin: 2px 16px;">
+     <li>40+ Timeline Designs</li>
+     <li>Colors & Typography</li>
+     <li>Video, Images & Slider</li>
+         <li>Custom Story Color</li>
+         <li>Multiple Timelines</li>
+         <li>Shortcode Generator</li>
+         <li>Gutenberg / Elementor / WPBakery</li>
+         <li>Custom Label / Text</li>
+         <li>ASC / DESC Order</li>
+         <li>Category Filters</li>
+            <li>Post Timeline</li>
+            <li>Ajax Load More / Pagination</li>
+            <li>Scrolling Navigation</li>
+            <li>Icons In Timeline</li>
+            <li>HTML / Links / Read More</li>
+            <li>Date Format</li>
+            <li>Animations</li>
+            <li>Premium Support</li>
+     </ul>';
+      echo $pro_add ;
+  }
+
+
+
   
-     if( !current_user_can( 'update_plugins' ) ){
-        return;
-     }
-    $install_date = get_option( 'cool-timelne-installDate' );
-    $ratingDiv =get_option( 'cool-timelne-ratingDiv' )!=false?get_option( 'cool-timelne-ratingDiv'):"no";
-
-    $dynamic_msz='<div class="cool_fivestar update-nag" style="box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);">
-   <div style="float:left" class="ctl_review_left">
-   <a target="_blank" href="https://wordpress.org/support/plugin/cool-timeline/reviews/?filter=5#new-post">
-   <img style="height: 80px; width: auto; margin-right: 10px;" src="'.COOL_TIMELINE_PLUGIN_URL.'/images/cool-timeline-logo.png">
-   </a>
-   </div>
-   <div class="ctl_review_right">
-    You have been using <b>Cool Timeline</b> for a while. We hope you liked it ! Please give us a quick rating, it works as a boost for us to keep working on the plugin !
-    <ul>
-        <li style="display:inline-block;"><a href="https://wordpress.org/support/plugin/cool-timeline/reviews/?filter=5#new-post" class="thankyou button button-primary" target="_new" title="I Like Cool Timeline">'.__('Submit Review ★★★★★').'</a></li>
-        <li style="display:inline-block;"><a href="javascript:void(0);" class="coolHideRating button" title="I already did" style="">'.__('I already rated it').'</a></li>
-        <li style="display:inline-block;float:right;"><a href="javascript:void(0);" class="coolHideRating button button-small" title="No, not good enough" style="">'.__('No, not good enough, i do not like to rate it!').'</a></li>
-    </ul>
-    </div>
-    </div>
-    <script>
-    jQuery( document ).ready(function( $ ) {
-
-    jQuery(\'.coolHideRating\').click(function(){
-        var data={\'action\':\'hideRating\'}
-             jQuery.ajax({
-        
-        url: "' . admin_url( 'admin-ajax.php' ) . '",
-        type: "post",
-        data: data,
-        dataType: "json",
-        async: !0,
-        success: function(e) {
-            if (e=="success") {
-               jQuery(\'.cool_fivestar\').slideUp(\'fast\');
-         
-            }
-        }
-         });
-        })
-    
-    });
-    </script>';
-
-     if(get_option( 'cool-timelne-installDate' )==false && $ratingDiv== "no" )
-       {
-       echo $dynamic_msz;
-       }else{
-            $display_date = date( 'Y-m-d h:i:s' );
-            $install_date= new DateTime( $install_date );
-            $current_date = new DateTime( $display_date );
-            $difference = $install_date->diff($current_date);
-          $diff_days= $difference->days;
-        if (isset($diff_days) && $diff_days>=4 && $ratingDiv == "no" ) {
-          echo $dynamic_msz;
-          }
-      }      
-
-  }   
-  
-  // ajax handler for feedback callback
-  public function cool_HideRating() {
-    update_option( 'cool-timelne-ratingDiv','yes' );
-    echo json_encode( array("success") );
-    exit;
-    }
-  
-
-        } //end class
+ } //end class
 
     //}
 

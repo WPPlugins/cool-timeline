@@ -1,5 +1,70 @@
 <?php
 
+
+ // getting story date 
+ function ctlfree_get_story_date($post_id,$date_formats) {
+    $ctl_story_date = get_post_meta($post_id, 'ctl_story_date', true);
+    if ($ctl_story_date) {
+          if (strtotime($ctl_story_date)!==false) {
+              $posted_date = date_i18n(__("$date_formats", 'cool-timeline'), strtotime("$ctl_story_date"));
+          }
+            return  $posted_date;
+         }
+  }
+
+  
+/*
+Create own custom timestamp for stories
+*/
+function ctlfree_generate_custom_timestamp($story_date){
+    if(!empty($story_date)){
+         $ctl_story_date=strtotime($story_date);
+       if( $ctl_story_date!==false){
+           $story_timestamp =date('YmdHi',$ctl_story_date);
+         } 
+       return $story_timestamp;  
+    }
+}
+
+/*
+    Migrate old stories 
+*/
+function ctl_run_migration(){
+    $args = array( 
+        'post_type'   => 'cool_timeline',
+         'post_status'=>array('publish','future','scheduled'),
+         'numberposts' => -1 );
+       $posts = get_posts( $args );
+   
+    if(isset($posts)&& is_array($posts) && !empty($posts))
+    {
+       foreach ( $posts as $post )
+              {
+               $published_date= get_the_date('m/d/Y h:i a', $post->ID );
+                  if($published_date){
+                     update_post_meta($post->ID, 'ctl_story_date', $published_date);
+                     $story_timestamp= ctlfree_generate_custom_timestamp($published_date);
+                     update_post_meta($post->ID,'ctl_story_timestamp',$story_timestamp );
+                   }
+               }
+     }
+}
+
+
+// get post type from url
+function ctl_get_ctp() {
+    global $post, $typenow, $current_screen;
+ if ( $post && $post->post_type )
+        return $post->post_type;
+  elseif( $typenow )
+        return $typenow;
+ elseif( $current_screen && $current_screen->post_type )
+        return $current_screen->post_type;
+ elseif( isset( $_REQUEST['post_type'] ) )
+        return sanitize_key( $_REQUEST['post_type'] );
+  return null;
+}
+//generate dyamic CSS styles
 function ctl_custom_style()
 {
             
@@ -335,7 +400,7 @@ border-left-color:transparent;}
     wp_add_inline_style( 'ctl-styles',clt_minify_css($styles) );
 
  }
-
+// compress CSS
     function clt_minify_css($css){
          $buffer = $css;
           // Remove comments
@@ -348,7 +413,8 @@ border-left-color:transparent;}
           // Write everything out
         return $buffer;
          }
-        
+  
+// Timeline stories pagination handler
 function ctl_pagination($numpages = '', $pagerange = '', $paged='') {
  if (empty($pagerange)) {
     $pagerange = 2;
