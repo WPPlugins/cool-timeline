@@ -44,7 +44,7 @@ export default registerBlockType( 'cool-timleine/shortcode-block', {
 		// Block Description
 		description: __( 'Cool Timeline Shortcode Generator Block.' ),
 		// Block Category
-		category: 'common',
+		category: 'layout',
 		// Block Icon
 		icon:CtlIcon,
 		// Block Keywords

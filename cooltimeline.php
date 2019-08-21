@@ -3,8 +3,7 @@
   Plugin Name:Cool Timeline 
   Plugin URI:https://cooltimeline.com
   Description:Cool Timeline is a responsive WordPress timeline plugin that allows you to create beautiful vertical storyline. You simply create posts, set images and date then Cool Timeline will automatically populate these posts in chronological order, based on the year and date
-  Version:1.7
-  Requires PHP: 5.6
+  Version:1.8
   Author:Cool Plugins
   Author URI:https://coolplugins.net/our-cool-plugins-list/
   License:GPLv2 or later
@@ -15,7 +14,7 @@
 
 /** Configuration * */
 if (!defined('COOL_TIMELINE_CURRENT_VERSION')){
-    define('COOL_TIMELINE_CURRENT_VERSION', '1.7');
+    define('COOL_TIMELINE_CURRENT_VERSION', '1.8');
 }
 // define constants for further use
 define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -113,6 +112,8 @@ define('COOL_TIMELINE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
              new CoolTMFeedbackNotice();
 
             }
+			 require COOL_TIMELINE_PLUGIN_DIR .'/gutenberg-instant-builder/cooltimeline-instant-builder.php';
+			CoolTimelineInstantBuilder::get_instance();
       }
       
     /**
